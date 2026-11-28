@@ -96,7 +96,7 @@
       <button id="cvLiberarG4" onclick="liberarG4()" class="bg-slate-700 text-white font-semibold px-3 py-2 rounded-lg text-sm">🔒 Liberar G4 (admin)</button>
       <input id="cvBusca" placeholder="🔎 Buscar..." class="flex-1 border border-slate-300 rounded-lg px-3 py-2" oninput="renderContVinhos()" />
     </div>
-    <p class="text-[11px] text-slate-400 mb-2 px-1">O BAR preenche só o <b>G3</b>. O <b>G4</b> é liberado pelo admin. <b>Total = G3 + G4</b> (atualiza sozinho).</p>
+    <p id="cvAjuda" class="text-[11px] text-slate-400 mb-2 px-1">O BAR preenche só o <b>Operação</b>. O <b>Estoque</b> é liberado pelo admin. <b>Total = Operação + Estoque</b> (atualiza sozinho).</p>
     <div id="cvLista"></div>
   </section>
 
@@ -110,7 +110,7 @@
           <input id="rbResp" type="text" placeholder="Nome" class="w-full border border-slate-300 rounded-lg px-3 py-2" /></div>
       </div>
       <input id="rbBusca" placeholder="🔎 Buscar item..." class="w-full border border-slate-300 rounded-lg px-3 py-2" oninput="renderReqBar()" />
-      <p class="text-[11px] text-slate-400">Preencha <b>Dia</b> e <b>Noite</b>. A baixa (Dia+Noite) acontece no estoque <b>G4</b> ao dar baixa em Recebidas.</p>
+      <p id="rbAjuda" class="text-[11px] text-slate-400">Preencha <b>Dia</b> e <b>Noite</b>. A baixa (Dia+Noite) acontece no <b>Estoque</b> ao dar baixa em Recebidas.</p>
     </div>
     <div id="rbLista"></div>
   </section>
@@ -265,6 +265,17 @@
       </div>
     </div>
 
+    <!-- Nomes dos dois locais de contagem -->
+    <div class="bg-white p-3 rounded-xl shadow-sm">
+      <label class="block text-xs font-semibold text-slate-500 mb-1">Nomes dos locais de contagem (ex.: Operação e Estoque)</label>
+      <div class="flex gap-2">
+        <input id="cfgLocOper" type="text" placeholder="Operação" class="flex-1 border border-slate-300 rounded-lg px-3 py-2" />
+        <input id="cfgLocEstq" type="text" placeholder="Estoque" class="flex-1 border border-slate-300 rounded-lg px-3 py-2" />
+        <button onclick="salvarLocais()" class="bg-indigo-600 text-white font-semibold px-4 rounded-lg">Salvar</button>
+      </div>
+      <p class="text-[11px] text-slate-400 mt-1">Aparecem na Contagem Vinhos, nas abas de Bebidas e no botão de liberação. O 1º é o local da frente (operação/bar); o 2º é o estoque.</p>
+    </div>
+
     <!-- Senha de admin -->
     <div class="bg-white p-3 rounded-xl shadow-sm">
       <label class="block text-xs font-semibold text-slate-500 mb-1">Senha de acesso (abas restritas)</label>
@@ -349,6 +360,7 @@
 <div id="rodapeReq" class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 p-3">
   <div class="max-w-2xl mx-auto flex gap-2">
     <button onclick="imprimirReq()" class="shrink-0 bg-slate-700 text-white font-bold px-4 py-3 rounded-xl shadow-lg">🖨️ Imprimir</button>
+    <button onclick="novaRequisicao()" class="shrink-0 bg-rose-100 text-rose-700 font-bold px-3 py-3 rounded-xl shadow-lg">🧹 Nova</button>
     <button onclick="salvarReq()" class="flex-1 bg-emerald-600 active:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-lg">✅ Salvar requisição</button>
   </div>
 </div>
@@ -407,7 +419,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
 }});if(w&&w.length)es(p,w,true,o.people||[])}catch(y){if(o.WTF)throw y}}function _o(e){return e.charAt(0)=="/"?e.slice(1):e}function Ao(e,r){Ue();r=r||{};yo(r);if(Ar(e,"META-INF/manifest.xml"))return po(e,r);if(Ar(e,"objectdata.xml"))return po(e,r);if(Ar(e,"Index/Document.iwa")){if(typeof Uint8Array=="undefined")throw new Error("NUMBERS file parsing requires Uint8Array support");if(typeof parse_numbers_iwa!="undefined"){if(e.FileIndex)return parse_numbers_iwa(e);var t=Ye.utils.cfb_new();Or(e).forEach(function(r){Mr(t,r,Dr(e,r))});return parse_numbers_iwa(t)}throw new Error("Unsupported NUMBERS file")}if(!Ar(e,"[Content_Types].xml")){if(Ar(e,"index.xml.gz"))throw new Error("Unsupported NUMBERS 08 file");if(Ar(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Error("Unsupported ZIP file")}var a=Or(e);var n=hn(Fr(e,"[Content_Types].xml"));var i=false;var s,l;if(n.workbooks.length===0){l="xl/workbook.xml";if(Er(e,l,true))n.workbooks.push(l)}if(n.workbooks.length===0){l="xl/workbook.bin";if(!Er(e,l,true))throw new Error("Could not find workbook");n.workbooks.push(l);i=true}if(n.workbooks[0].slice(-3)=="bin")i=true;var o={};var c={};if(!r.bookSheets&&!r.bookProps){As=[];if(n.sst)try{As=zl(Er(e,_o(n.sst)),n.sst,r)}catch(f){if(r.WTF)throw f}if(r.cellStyles&&n.themes.length)o=$l(Fr(e,n.themes[0].replace(/^\//,""),true)||"",n.themes[0],r);if(n.style)c=Bl(Er(e,_o(n.style)),n.style,o,r)}n.links.map(function(t){try{var a=vn(Fr(e,mn(_o(t))),t);return jl(Er(e,_o(t)),a,t,r)}catch(n){}});var u=Nl(Er(e,_o(n.workbooks[0])),n.workbooks[0],r);var h={},p="";if(n.coreprops.length){p=Er(e,_o(n.coreprops[0]),true);if(p)h=En(p);if(n.extprops.length!==0){p=Er(e,_o(n.extprops[0]),true);if(p)Pn(p,h,r)}}var d={};if(!r.bookSheets||r.bookProps){if(n.custprops.length!==0){p=Fr(e,_o(n.custprops[0]),true);if(p)d=Ln(p,r)}}var m={};if(r.bookSheets||r.bookProps){if(u.Sheets)s=u.Sheets.map(function O(e){return e.name});else if(h.Worksheets&&h.SheetNames.length>0)s=h.SheetNames;if(r.bookProps){m.Props=h;m.Custprops=d}if(r.bookSheets&&typeof s!=="undefined")m.SheetNames=s;if(r.bookSheets?m.SheetNames:r.bookProps)return m}s={};var v={};if(r.bookDeps&&n.calcchain)v=Wl(Er(e,_o(n.calcchain)),n.calcchain,r);var g=0;var b={};var w,y;{var k=u.Sheets;h.Worksheets=k.length;h.SheetNames=[];for(var x=0;x!=k.length;++x){h.SheetNames[x]=k[x].name}}var S=i?"bin":"xml";var C=n.workbooks[0].lastIndexOf("/");var _=(n.workbooks[0].slice(0,C+1)+"_rels/"+n.workbooks[0].slice(C+1)+".rels").replace(/^\//,"");if(!Ar(e,_))_="xl/_rels/workbook."+S+".rels";var A=vn(Fr(e,_,true),_.replace(/_rels.*/,"s5s"));if((n.metadata||[]).length>=1){r.xlmeta=Hl(Er(e,_o(n.metadata[0])),n.metadata[0],r)}if((n.people||[]).length>=1){r.people=is(Er(e,_o(n.people[0])),r)}if(A)A=So(A,u.Sheets);var T=Er(e,"xl/worksheets/sheet.xml",true)?1:0;e:for(g=0;g!=h.Worksheets;++g){var E="sheet";if(A&&A[g]){w="xl/"+A[g][1].replace(/[\/]?xl\//,"");if(!Ar(e,w))w=A[g][1];if(!Ar(e,w))w=_.replace(/_rels\/.*$/,"")+A[g][1];E=A[g][2]}else{w="xl/worksheets/sheet"+(g+1-T)+"."+S;w=w.replace(/sheet0\./,"sheet.")}y=w.replace(/^(.*)(\/)([^\/]*)$/,"$1/_rels/$3.rels");if(r&&r.sheets!=null)switch(typeof r.sheets){case"number":if(g!=r.sheets)continue e;break;case"string":if(h.SheetNames[g].toLowerCase()!=r.sheets.toLowerCase())continue e;break;default:if(Array.isArray&&Array.isArray(r.sheets)){var F=false;for(var D=0;D!=r.sheets.length;++D){if(typeof r.sheets[D]=="number"&&r.sheets[D]==g)F=1;if(typeof r.sheets[D]=="string"&&r.sheets[D].toLowerCase()==h.SheetNames[g].toLowerCase())F=1}if(!F)continue e};}Co(e,w,y,h.SheetNames[g],g,b,s,E,r,u,o,c)}m={Directory:n,Workbook:u,Props:h,Custprops:d,Deps:v,Sheets:s,SheetNames:h.SheetNames,Strings:As,Styles:c,Themes:o,SSF:gr(X)};if(r&&r.bookFiles){if(e.files){m.keys=a;m.files=e.files}else{m.keys=[];m.files={};e.FullPaths.forEach(function(r,t){r=r.replace(/^Root Entry[\/]/,"");m.keys.push(r);m.files[r]=e.FileIndex[t]})}}if(r&&r.bookVBA){if(n.vba.length>0)m.vbaraw=Er(e,_o(n.vba[0]),true);else if(n.defaults&&n.defaults.bin===ls)m.vbaraw=Er(e,"xl/vbaProject.bin",true)}return m}function To(e,r){var t=r||{};var a="Workbook",n=Ye.find(e,a);try{a="/!DataSpaces/Version";n=Ye.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);parse_DataSpaceVersionInfo(n.content);a="/!DataSpaces/DataSpaceMap";n=Ye.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);var i=parse_DataSpaceMap(n.content);if(i.length!==1||i[0].comps.length!==1||i[0].comps[0].t!==0||i[0].name!=="StrongEncryptionDataSpace"||i[0].comps[0].v!=="EncryptedPackage")throw new Error("ECMA-376 Encrypted file bad "+a);a="/!DataSpaces/DataSpaceInfo/StrongEncryptionDataSpace";n=Ye.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);var s=parse_DataSpaceDefinition(n.content);if(s.length!=1||s[0]!="StrongEncryptionTransform")throw new Error("ECMA-376 Encrypted file bad "+a);a="/!DataSpaces/TransformInfo/StrongEncryptionTransform/!Primary";n=Ye.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);parse_Primary(n.content)}catch(l){}a="/EncryptionInfo";n=Ye.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);var o=parse_EncryptionInfo(n.content);a="/EncryptedPackage";n=Ye.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);if(o[0]==4&&typeof decrypt_agile!=="undefined")return decrypt_agile(o[1],n.content,t.password||"",t);if(o[0]==2&&typeof decrypt_std76!=="undefined")return decrypt_std76(o[1],n.content,t.password||"",t);throw new Error("File is password-protected")}function Eo(e,r){if(r.bookType=="ods")return bo(e,r);if(r.bookType=="numbers")return write_numbers_iwa(e,r);if(r.bookType=="xlsb")return Fo(e,r);return Do(e,r)}function Fo(e,r){Zi=1024;if(e&&!e.SSF){e.SSF=gr(X)}if(e&&e.SSF){Ue();ze(e.SSF);r.revssf=ar(e.SSF);r.revssf[e.SSF[65535]]=0;r.ssf=e.SSF}r.rels={};r.wbrels={};r.Strings=[];r.Strings.Count=0;r.Strings.Unique=0;if(Es)r.revStrings=new Map;else{r.revStrings={};r.revStrings.foo=[];delete r.revStrings.foo}var t=r.bookType=="xlsb"?"bin":"xml";var a=fs.indexOf(r.bookType)>-1;var n=un();ko(r=r||{});var i=Nr();var s="",l=0;r.cellXfs=[];Ms(r.cellXfs,{},{revssf:{General:0}});if(!e.Props)e.Props={};s="docProps/core.xml";Mr(i,s,Dn(e.Props,r));n.coreprops.push(s);bn(r.rels,2,s,dn.CORE_PROPS);s="docProps/app.xml";if(e.Props&&e.Props.SheetNames){}else if(!e.Workbook||!e.Workbook.Sheets)e.Props.SheetNames=e.SheetNames;else{var o=[];for(var c=0;c<e.SheetNames.length;++c)if((e.Workbook.Sheets[c]||{}).Hidden!=2)o.push(e.SheetNames[c]);e.Props.SheetNames=o}e.Props.Worksheets=e.Props.SheetNames.length;Mr(i,s,In(e.Props,r));n.extprops.push(s);bn(r.rels,3,s,dn.EXT_PROPS);if(e.Custprops!==e.Props&&er(e.Custprops||{}).length>0){s="docProps/custom.xml";Mr(i,s,Bn(e.Custprops,r));n.custprops.push(s);bn(r.rels,4,s,dn.CUST_PROPS)}for(l=1;l<=e.SheetNames.length;++l){var f={"!id":{}};var u=e.Sheets[e.SheetNames[l-1]];var h=(u||{})["!type"]||"sheet";switch(h){case"chart":;default:s="xl/worksheets/sheet"+l+"."+t;Mr(i,s,Xl(l-1,s,r,e,f));n.sheets.push(s);bn(r.wbrels,-1,"worksheets/sheet"+l+"."+t,dn.WS[0]);}if(u){var p=u["!comments"];var d=false;var m="";if(p&&p.length>0){m="xl/comments"+l+"."+t;Mr(i,m,Kl(p,m,r));n.comments.push(m);bn(f,-1,"../comments"+l+"."+t,dn.CMNT);d=true}if(u["!legacy"]){if(d)Mr(i,"xl/drawings/vmlDrawing"+l+".vml",Qi(l,u["!comments"]))}delete u["!comments"];delete u["!legacy"]}if(f["!id"].rId1)Mr(i,mn(s),gn(f))}if(r.Strings!=null&&r.Strings.length>0){s="xl/sharedStrings."+t;Mr(i,s,Jl(r.Strings,s,r));n.strs.push(s);bn(r.wbrels,-1,"sharedStrings."+t,dn.SST)}s="xl/workbook."+t;Mr(i,s,Vl(e,s,r));n.workbooks.push(s);bn(r.rels,1,s,dn.WB);s="xl/theme/theme1.xml";Mr(i,s,Xi(e.Themes,r));n.themes.push(s);bn(r.wbrels,-1,"theme/theme1.xml",dn.THEME);s="xl/styles."+t;Mr(i,s,Yl(e,s,r));n.styles.push(s);bn(r.wbrels,-1,"styles."+t,dn.STY);if(e.vbaraw&&a){s="xl/vbaProject.bin";Mr(i,s,e.vbaraw);n.vba.push(s);bn(r.wbrels,-1,"vbaProject.bin",dn.VBA)}s="xl/metadata."+t;Mr(i,s,ql(s));n.metadata.push(s);bn(r.wbrels,-1,"metadata."+t,dn.XLMETA);Mr(i,"[Content_Types].xml",pn(n,r));Mr(i,"_rels/.rels",gn(r.rels));Mr(i,"xl/_rels/workbook."+t+".rels",gn(r.wbrels));delete r.revssf;delete r.ssf;return i}function Do(e,r){Zi=1024;if(e&&!e.SSF){e.SSF=gr(X)}if(e&&e.SSF){Ue();ze(e.SSF);r.revssf=ar(e.SSF);r.revssf[e.SSF[65535]]=0;r.ssf=e.SSF}r.rels={};r.wbrels={};r.Strings=[];r.Strings.Count=0;r.Strings.Unique=0;if(Es)r.revStrings=new Map;else{r.revStrings={};r.revStrings.foo=[];delete r.revStrings.foo}var t="xml";var a=fs.indexOf(r.bookType)>-1;var n=un();ko(r=r||{});var i=Nr();var s="",l=0;r.cellXfs=[];Ms(r.cellXfs,{},{revssf:{General:0}});if(!e.Props)e.Props={};s="docProps/core.xml";Mr(i,s,Dn(e.Props,r));n.coreprops.push(s);bn(r.rels,2,s,dn.CORE_PROPS);s="docProps/app.xml";if(e.Props&&e.Props.SheetNames){}else if(!e.Workbook||!e.Workbook.Sheets)e.Props.SheetNames=e.SheetNames;else{var o=[];for(var c=0;c<e.SheetNames.length;++c)if((e.Workbook.Sheets[c]||{}).Hidden!=2)o.push(e.SheetNames[c]);e.Props.SheetNames=o}e.Props.Worksheets=e.Props.SheetNames.length;Mr(i,s,In(e.Props,r));n.extprops.push(s);bn(r.rels,3,s,dn.EXT_PROPS);if(e.Custprops!==e.Props&&er(e.Custprops||{}).length>0){s="docProps/custom.xml";Mr(i,s,Bn(e.Custprops,r));n.custprops.push(s);bn(r.rels,4,s,dn.CUST_PROPS)}var f=["SheetJ5"];r.tcid=0;for(l=1;l<=e.SheetNames.length;++l){var u={"!id":{}};var h=e.Sheets[e.SheetNames[l-1]];var p=(h||{})["!type"]||"sheet";switch(p){case"chart":;default:s="xl/worksheets/sheet"+l+"."+t;Mr(i,s,pl(l-1,r,e,u));n.sheets.push(s);bn(r.wbrels,-1,"worksheets/sheet"+l+"."+t,dn.WS[0]);}if(h){var d=h["!comments"];var m=false;var v="";if(d&&d.length>0){var g=false;d.forEach(function(e){e[1].forEach(function(e){if(e.T==true)g=true})});if(g){v="xl/threadedComments/threadedComment"+l+"."+t;Mr(i,v,ns(d,f,r));n.threadedcomments.push(v);bn(u,-1,"../threadedComments/threadedComment"+l+"."+t,dn.TCMNT)}v="xl/comments"+l+"."+t;Mr(i,v,ts(d,r));n.comments.push(v);bn(u,-1,"../comments"+l+"."+t,dn.CMNT);m=true}if(h["!legacy"]){if(m)Mr(i,"xl/drawings/vmlDrawing"+l+".vml",Qi(l,h["!comments"]))}delete h["!comments"];delete h["!legacy"]}if(u["!id"].rId1)Mr(i,mn(s),gn(u))}if(r.Strings!=null&&r.Strings.length>0){s="xl/sharedStrings."+t;Mr(i,s,ni(r.Strings,r));n.strs.push(s);bn(r.wbrels,-1,"sharedStrings."+t,dn.SST)}s="xl/workbook."+t;Mr(i,s,Ml(e,r));n.workbooks.push(s);bn(r.rels,1,s,dn.WB);s="xl/theme/theme1.xml";Mr(i,s,Xi(e.Themes,r));n.themes.push(s);bn(r.wbrels,-1,"theme/theme1.xml",dn.THEME);s="xl/styles."+t;Mr(i,s,Ii(e,r));n.styles.push(s);bn(r.wbrels,-1,"styles."+t,dn.STY);if(e.vbaraw&&a){s="xl/vbaProject.bin";Mr(i,s,e.vbaraw);n.vba.push(s);bn(r.wbrels,-1,"vbaProject.bin",dn.VBA)}s="xl/metadata."+t;Mr(i,s,Yi());n.metadata.push(s);bn(r.wbrels,-1,"metadata."+t,dn.XLMETA);if(f.length>1){s="xl/persons/person.xml";Mr(i,s,ss(f,r));n.people.push(s);bn(r.wbrels,-1,"persons/person.xml",dn.PEOPLE)}Mr(i,"[Content_Types].xml",pn(n,r));Mr(i,"_rels/.rels",gn(r.rels));Mr(i,"xl/_rels/workbook."+t+".rels",gn(r.wbrels));delete r.revssf;delete r.ssf;return i}function Oo(e,r){var t="";switch((r||{}).type||"base64"){case"buffer":return[e[0],e[1],e[2],e[3],e[4],e[5],e[6],e[7]];case"base64":t=w(e.slice(0,12));break;case"binary":t=e;break;case"array":return[e[0],e[1],e[2],e[3],e[4],e[5],e[6],e[7]];default:throw new Error("Unrecognized type "+(r&&r.type||"undefined"));}return[t.charCodeAt(0),t.charCodeAt(1),t.charCodeAt(2),t.charCodeAt(3),t.charCodeAt(4),t.charCodeAt(5),t.charCodeAt(6),t.charCodeAt(7)]}function Mo(e,r){if(Ye.find(e,"EncryptedPackage"))return To(e,r);return parse_xlscfb(e,r)}function No(e,r){var t,a=e;var n=r||{};if(!n.type)n.type=y&&Buffer.isBuffer(e)?"buffer":"base64";t=Pr(a,n);return Ao(t,n)}function Po(e,r){var t=0;e:while(t<e.length)switch(e.charCodeAt(t)){case 10:;case 13:;case 32:++t;break;case 60:return parse_xlml(e.slice(t),r);default:break e;}return Hn.to_workbook(e,r)}function Io(e,r){var t="",a=Oo(e,r);switch(r.type){case"base64":t=w(e);break;case"binary":t=e;break;case"buffer":t=e.toString("binary");break;case"array":t=vr(e);break;default:throw new Error("Unrecognized type "+r.type);}if(a[0]==239&&a[1]==187&&a[2]==191)t=ot(t);r.type="binary";return Po(t,r)}function Ro(e,r){var t=e;if(r.type=="base64")t=w(t);t=$cptable.utils.decode(1200,t.slice(2),"str");r.type="binary";return Po(t,r)}function Lo(e){return!e.match(/[^\x00-\x7F]/)?e:ct(e)}function Bo(e,r,t,a){if(a){t.type="string";return Hn.to_workbook(e,t)}return Hn.to_workbook(r,t)}function $o(e,r){o();var t=r||{};if(typeof ArrayBuffer!=="undefined"&&e instanceof ArrayBuffer)return $o(new Uint8Array(e),(t=gr(t),t.type="array",t));if(typeof Uint8Array!=="undefined"&&e instanceof Uint8Array&&!t.type)t.type=typeof Deno!=="undefined"?"buffer":"array";var a=e,n=[0,0,0,0],i=false;if(t.cellStyles){t.cellNF=true;t.sheetStubs=true}Ts={};if(t.dateNF)Ts.dateNF=t.dateNF;if(!t.type)t.type=y&&Buffer.isBuffer(e)?"buffer":"base64";if(t.type=="file"){t.type=y?"buffer":"binary";a=Qe(e);if(typeof Uint8Array!=="undefined"&&!y)t.type="array"}if(t.type=="string"){i=true;t.type="binary";t.codepage=65001;a=Lo(e)}if(t.type=="array"&&typeof Uint8Array!=="undefined"&&e instanceof Uint8Array&&typeof ArrayBuffer!=="undefined"){var s=new ArrayBuffer(3),l=new Uint8Array(s);l.foo="bar";if(!l.foo){t=gr(t);t.type="array";return $o(E(a),t)}}switch((n=Oo(a,t))[0]){case 208:if(n[1]===207&&n[2]===17&&n[3]===224&&n[4]===161&&n[5]===177&&n[6]===26&&n[7]===225)return Mo(Ye.read(a,t),t);break;case 9:if(n[1]<=8)return parse_xlscfb(a,t);break;case 60:return parse_xlml(a,t);case 73:if(n[1]===73&&n[2]===42&&n[3]===0)throw new Error("TIFF Image File is not a spreadsheet");if(n[1]===68)return Vn(a,t);break;case 84:if(n[1]===65&&n[2]===66&&n[3]===76)return Wn.to_workbook(a,t);break;case 80:return n[1]===75&&n[2]<9&&n[3]<9?No(a,t):Bo(e,a,t,i);case 239:return n[3]===60?parse_xlml(a,t):Bo(e,a,t,i);case 255:if(n[1]===254){return Ro(a,t)}else if(n[1]===0&&n[2]===2&&n[3]===0)return WK_.to_workbook(a,t);break;case 0:if(n[1]===0){if(n[2]>=2&&n[3]===0)return WK_.to_workbook(a,t);if(n[2]===0&&(n[3]===8||n[3]===9))return WK_.to_workbook(a,t)}break;case 3:;case 131:;case 139:;case 140:return zn.to_workbook(a,t);case 123:if(n[1]===92&&n[2]===114&&n[3]===116)return RTF.to_workbook(a,t);break;case 10:;case 13:;case 32:return Io(a,t);case 137:if(n[1]===80&&n[2]===78&&n[3]===71)throw new Error("PNG Image File is not a spreadsheet");break;}if($n.indexOf(n[0])>-1&&n[2]<=12&&n[3]<=31)return zn.to_workbook(a,t);return Bo(e,a,t,i)}function zo(e,r){var t=r||{};t.type="file";return $o(e,t)}function Uo(e,r){switch(r.type){case"base64":;case"binary":break;case"buffer":;case"array":r.type="";break;case"file":return Ze(r.file,Ye.write(e,{type:y?"buffer":""}));case"string":throw new Error("'string' output type invalid for '"+r.bookType+"' files");default:throw new Error("Unrecognized type "+r.type);}return Ye.write(e,r)}function Wo(e,r){var t=gr(r||{});var a=Eo(e,t);return Ho(a,t)}function jo(e,r){var t=gr(r||{});var a=Do(e,t);return Ho(a,t)}function Ho(e,r){var t={};var a=y?"nodebuffer":typeof Uint8Array!=="undefined"?"array":"string";if(r.compression)t.compression="DEFLATE";if(r.password)t.type=a;else switch(r.type){case"base64":t.type="base64";break;case"binary":t.type="string";break;case"string":throw new Error("'string' output type invalid for '"+r.bookType+"' files");case"buffer":;case"file":t.type=a;break;default:throw new Error("Unrecognized type "+r.type);}var n=e.FullPaths?Ye.write(e,{fileType:"zip",type:{nodebuffer:"buffer",string:"binary"}[t.type]||t.type,compression:!!r.compression}):e.generate(t);if(typeof Deno!=="undefined"){if(typeof n=="string"){if(r.type=="binary"||r.type=="base64")return n;n=new Uint8Array(_(n))}}if(r.password&&typeof encrypt_agile!=="undefined")return Uo(encrypt_agile(n,r.password),r);if(r.type==="file")return Ze(r.file,n);return r.type=="string"?ot(n):n}function Vo(e,r){var t=r||{};var a=write_xlscfb(e,t);return Uo(a,t)}function Xo(e,r,t){if(!t)t="";var a=t+e;switch(r.type){case"base64":return b(ct(a));case"binary":return ct(a);case"string":return e;case"file":return Ze(r.file,a,"utf8");case"buffer":{if(y)return k(a,"utf8");else if(typeof TextEncoder!=="undefined")return(new TextEncoder).encode(a);else return Xo(a,{type:"binary"}).split("").map(function(e){return e.charCodeAt(0)})};}throw new Error("Unrecognized type "+r.type)}function Go(e,r){switch(r.type){case"base64":return b(e);case"binary":return e;case"string":return e;case"file":return Ze(r.file,e,"binary");case"buffer":{if(y)return k(e,"binary");else return e.split("").map(function(e){return e.charCodeAt(0)})};}throw new Error("Unrecognized type "+r.type)}function Yo(e,r){switch(r.type){case"string":;case"base64":;case"binary":var t="";for(var a=0;a<e.length;++a)t+=String.fromCharCode(e[a]);return r.type=="base64"?b(t):r.type=="string"?ot(t):t;case"file":return Ze(r.file,e);case"buffer":return e;default:throw new Error("Unrecognized type "+r.type);}}function Jo(e,r){o();Fl(e);var t=gr(r||{});if(t.cellStyles){t.cellNF=true;t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=Jo(e,t);t.type="array";return _(a)}return jo(e,t)}function Ko(e,r){o();Fl(e);var t=gr(r||{});if(t.cellStyles){t.cellNF=true;t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=Ko(e,t);t.type="array";return _(a)}var n=0;if(t.sheet){if(typeof t.sheet=="number")n=t.sheet;else n=e.SheetNames.indexOf(t.sheet);if(!e.SheetNames[n])throw new Error("Sheet not found: "+t.sheet+" : "+typeof t.sheet)}switch(t.bookType||"xlsb"){case"xml":;case"xlml":return Xo(write_xlml(e,t),t);case"slk":;case"sylk":return Xo(Un.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"htm":;case"html":return Xo(no(e.Sheets[e.SheetNames[n]],t),t);case"txt":return Go(sc(e.Sheets[e.SheetNames[n]],t),t);case"csv":return Xo(ic(e.Sheets[e.SheetNames[n]],t),t,"\ufeff");case"dif":return Xo(Wn.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"dbf":return Yo(zn.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"prn":return Xo(Hn.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"rtf":return Xo(RTF.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"eth":return Xo(jn.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"fods":return Xo(bo(e,t),t);case"wk1":return Yo(WK_.sheet_to_wk1(e.Sheets[e.SheetNames[n]],t),t);case"wk3":return Yo(WK_.book_to_wk3(e,t),t);case"biff2":if(!t.biff)t.biff=2;case"biff3":if(!t.biff)t.biff=3;case"biff4":if(!t.biff)t.biff=4;return Yo(write_biff_buf(e,t),t);case"biff5":if(!t.biff)t.biff=5;case"biff8":;case"xla":;case"xls":if(!t.biff)t.biff=8;return Vo(e,t);case"xlsx":;case"xlsm":;case"xlam":;case"xlsb":;case"numbers":;case"ods":return Wo(e,t);default:throw new Error("Unrecognized bookType |"+t.bookType+"|");}}function qo(e){if(e.bookType)return;var r={xls:"biff8",htm:"html",slk:"sylk",socialcalc:"eth",Sh33tJS:"WTF"};var t=e.file.slice(e.file.lastIndexOf(".")).toLowerCase();if(t.match(/^\.[a-z]+$/))e.bookType=t.slice(1);e.bookType=r[e.bookType]||e.bookType}function Zo(e,r,t){var a=t||{};a.type="file";a.file=r;qo(a);return Ko(e,a)}function Qo(e,r,t){var a=t||{};a.type="file";a.file=r;qo(a);return Jo(e,a)}function ec(e,r,t,a){var n=t||{};n.type="file";n.file=e;qo(n);n.type="buffer";var i=a;if(!(i instanceof Function))i=t;return Je.writeFile(e,Ko(r,n),i)}function rc(e,r,t,a,n,i,s,l){var o=ya(t);var c=l.defval,f=l.raw||!Object.prototype.hasOwnProperty.call(l,"raw");var u=true;var h=n===1?[]:{};if(n!==1){if(Object.defineProperty)try{Object.defineProperty(h,"__rowNum__",{value:t,enumerable:false})}catch(p){h.__rowNum__=t}else h.__rowNum__=t}if(!s||e[t])for(var d=r.s.c;d<=r.e.c;++d){var m=s?e[t][d]:e[a[d]+o];if(m===undefined||m.t===undefined){if(c===undefined)continue;if(i[d]!=null){h[i[d]]=c}continue}var v=m.v;switch(m.t){case"z":if(v==null)break;continue;case"e":v=v==0?null:void 0;break;case"s":;case"d":;case"b":;case"n":break;default:throw new Error("unrecognized type "+m.t);}if(i[d]!=null){if(v==null){if(m.t=="e"&&v===null)h[i[d]]=null;else if(c!==undefined)h[i[d]]=c;else if(f&&v===null)h[i[d]]=null;else continue}else{h[i[d]]=f&&(m.t!=="n"||m.t==="n"&&l.rawNumbers!==false)?v:Pa(m,v,l)}if(v!=null)u=false}}return{row:h,isempty:u}}function tc(e,r){if(e==null||e["!ref"]==null)return[];var t={t:"n",v:0},a=0,n=1,i=[],s=0,l="";var o={s:{r:0,c:0},e:{r:0,c:0}};var c=r||{};var f=c.range!=null?c.range:e["!ref"];if(c.header===1)a=1;else if(c.header==="A")a=2;else if(Array.isArray(c.header))a=3;else if(c.header==null)a=0;switch(typeof f){case"string":o=Ma(f);break;case"number":o=Ma(e["!ref"]);o.s.r=f;break;default:o=f;}if(a>0)n=0;var u=ya(o.s.r);var h=[];var p=[];var d=0,m=0;var v=Array.isArray(e);var g=o.s.r,b=0;var w={};if(v&&!e[g])e[g]=[];var y=c.skipHidden&&e["!cols"]||[];var k=c.skipHidden&&e["!rows"]||[];for(b=o.s.c;b<=o.e.c;++b){if((y[b]||{}).hidden)continue;h[b]=Ca(b);t=v?e[g][b]:e[h[b]+u];switch(a){case 1:i[b]=b-o.s.c;break;case 2:i[b]=h[b];break;case 3:i[b]=c.header[b-o.s.c];break;default:if(t==null)t={w:"__EMPTY",t:"s"};l=s=Pa(t,null,c);m=w[s]||0;if(!m)w[s]=1;else{do{l=s+"_"+m++}while(w[l]);w[s]=m;w[l]=1}i[b]=l;}}for(g=o.s.r+n;g<=o.e.r;++g){if((k[g]||{}).hidden)continue;var x=rc(e,o,g,h,a,i,v,c);if(x.isempty===false||(a===1?c.blankrows!==false:!!c.blankrows))p[d++]=x.row}p.length=d;return p}var ac=/"/g;function nc(e,r,t,a,n,i,s,l){var o=true;var c=[],f="",u=ya(t);for(var h=r.s.c;h<=r.e.c;++h){if(!a[h])continue;var p=l.dense?(e[t]||[])[h]:e[a[h]+u];if(p==null)f="";else if(p.v!=null){o=false;f=""+(l.rawNumbers&&p.t=="n"?p.v:Pa(p,null,l));for(var d=0,m=0;d!==f.length;++d)if((m=f.charCodeAt(d))===n||m===i||m===34||l.forceQuotes){f='"'+f.replace(ac,'""')+'"';break}if(f=="ID")f='"ID"'}else if(p.f!=null&&!p.F){o=false;f="="+p.f;if(f.indexOf(",")>=0)f='"'+f.replace(ac,'""')+'"'}else f="";c.push(f)}if(l.blankrows===false&&o)return null;return c.join(s)}function ic(e,r){var t=[];var a=r==null?{}:r;if(e==null||e["!ref"]==null)return"";var n=Ma(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var l=a.RS!==undefined?a.RS:"\n",o=l.charCodeAt(0);var c=new RegExp((i=="|"?"\\|":i)+"+$");var f="",u=[];a.dense=Array.isArray(e);var h=a.skipHidden&&e["!cols"]||[];var p=a.skipHidden&&e["!rows"]||[];for(var d=n.s.c;d<=n.e.c;++d)if(!(h[d]||{}).hidden)u[d]=Ca(d);var m=0;for(var v=n.s.r;v<=n.e.r;++v){if((p[v]||{}).hidden)continue;f=nc(e,n,v,u,s,o,i,a);if(f==null){continue}if(a.strip)f=f.replace(c,"");if(f||a.blankrows!==false)t.push((m++?l:"")+f)}delete a.dense;return t.join("")}function sc(e,r){if(!r)r={};r.FS="\t";r.RS="\n";var t=ic(e,r);if(typeof $cptable=="undefined"||r.type=="string")return t;var a=$cptable.utils.encode(1200,t,"str");return String.fromCharCode(255)+String.fromCharCode(254)+a}function lc(e){var r="",t,a="";if(e==null||e["!ref"]==null)return[];var n=Ma(e["!ref"]),i="",s=[],l;var o=[];var c=Array.isArray(e);for(l=n.s.c;l<=n.e.c;++l)s[l]=Ca(l);for(var f=n.s.r;f<=n.e.r;++f){i=ya(f);for(l=n.s.c;l<=n.e.c;++l){r=s[l]+i;t=c?(e[f]||[])[l]:e[r];a="";if(t===undefined)continue;else if(t.F!=null){r=t.F;if(!t.f)continue;a=t.f;if(r.indexOf(":")==-1)r=r+":"+r}if(t.f!=null)a=t.f;else if(t.t=="z")continue;else if(t.t=="n"&&t.v!=null)a=""+t.v;else if(t.t=="b")a=t.v?"TRUE":"FALSE";else if(t.w!==undefined)a="'"+t.w;else if(t.v===undefined)continue;else if(t.t=="s")a="'"+t.v;else a=""+t.v;o[o.length]=r+"="+a}}return o}function oc(e,r,t){var a=t||{};var n=+!a.skipHeader;var i=e||{};var s=0,l=0;if(i&&a.origin!=null){if(typeof a.origin=="number")s=a.origin;else{var o=typeof a.origin=="string"?Ea(a.origin):a.origin;s=o.r;l=o.c}}var c;var f={s:{c:0,r:0},e:{c:l,r:s+r.length-1+n}};if(i["!ref"]){var u=Ma(i["!ref"]);f.e.c=Math.max(f.e.c,u.e.c);f.e.r=Math.max(f.e.r,u.e.r);if(s==-1){s=u.e.r+1;f.e.r=s+r.length-1+n}}else{if(s==-1){s=0;f.e.r=r.length-1+n}}var h=a.header||[],p=0;r.forEach(function(e,r){er(e).forEach(function(t){if((p=h.indexOf(t))==-1)h[p=h.length]=t;var o=e[t];var f="z";var u="";var d=Fa({c:l+p,r:s+r+n});c=fc(i,d);if(o&&typeof o==="object"&&!(o instanceof Date)){i[d]=o}else{if(typeof o=="number")f="n";else if(typeof o=="boolean")f="b";else if(typeof o=="string")f="s";else if(o instanceof Date){f="d";if(!a.cellDates){f="n";o=sr(o)}u=a.dateNF||X[14]}else if(o===null&&a.nullError){f="e";o=0}if(!c)i[d]=c={t:f,v:o};else{c.t=f;c.v=o;delete c.w;delete c.R;if(u)c.z=u}if(u)c.z=u}})});f.e.c=Math.max(f.e.c,l+h.length-1);var d=ya(s);if(n)for(p=0;p<h.length;++p)i[Ca(p+l)+d]={t:"s",v:h[p]};i["!ref"]=Oa(f);return i}function cc(e,r){return oc(null,e,r)}function fc(e,r,t){if(typeof r=="string"){if(Array.isArray(e)){var a=Ea(r);if(!e[a.r])e[a.r]=[];return e[a.r][a.c]||(e[a.r][a.c]={t:"z"})}return e[r]||(e[r]={t:"z"})}if(typeof r!="number")return fc(e,Fa(r));return fc(e,Fa({r:r,c:t||0}))}function uc(e,r){if(typeof r=="number"){if(r>=0&&e.SheetNames.length>r)return r;throw new Error("Cannot find sheet # "+r)}else if(typeof r=="string"){var t=e.SheetNames.indexOf(r);if(t>-1)return t;throw new Error("Cannot find sheet name |"+r+"|")}else throw new Error("Cannot find sheet |"+r+"|")}function hc(){return{SheetNames:[],Sheets:{}}}function pc(e,r,t,a){var n=1;if(!t)for(;n<=65535;++n,t=undefined)if(e.SheetNames.indexOf(t="Sheet"+n)==-1)break;if(!t||e.SheetNames.length>=65535)throw new Error("Too many worksheets");if(a&&e.SheetNames.indexOf(t)>=0){var i=t.match(/(^.*?)(\d+)$/);n=i&&+i[2]||0;var s=i&&i[1]||t;for(++n;n<=65535;++n)if(e.SheetNames.indexOf(t=s+n)==-1)break}Tl(t);if(e.SheetNames.indexOf(t)>=0)throw new Error("Worksheet with name |"+t+"| already exists!");e.SheetNames.push(t);e.Sheets[t]=r;return t}function dc(e,r,t){if(!e.Workbook)e.Workbook={};if(!e.Workbook.Sheets)e.Workbook.Sheets=[];var a=uc(e,r);if(!e.Workbook.Sheets[a])e.Workbook.Sheets[a]={};switch(t){case 0:;case 1:;case 2:break;default:throw new Error("Bad sheet visibility setting "+t);}e.Workbook.Sheets[a].Hidden=t}function mc(e,r){e.z=r;return e}function vc(e,r,t){if(!r){delete e.l}else{e.l={Target:r};if(t)e.l.Tooltip=t}return e}function gc(e,r,t){return vc(e,"#"+r,t)}function bc(e,r,t){if(!e.c)e.c=[];e.c.push({t:r,a:t||"SheetJS"})}function wc(e,r,t,a){var n=typeof r!="string"?r:Ma(r);var i=typeof r=="string"?r:Oa(r);for(var s=n.s.r;s<=n.e.r;++s)for(var l=n.s.c;l<=n.e.c;++l){var o=fc(e,s,l);o.t="n";o.F=i;delete o.v;if(s==n.s.r&&l==n.s.c){o.f=t;if(a)o.D=true}}return e}var yc={encode_col:Ca,encode_row:ya,encode_cell:Fa,encode_range:Oa,decode_col:Sa,decode_row:wa,split_cell:Ta,decode_cell:Ea,decode_range:Da,format_cell:Pa,sheet_add_aoa:Ra,sheet_add_json:oc,sheet_add_dom:io,aoa_to_sheet:La,json_to_sheet:cc,table_to_sheet:so,table_to_book:lo,sheet_to_csv:ic,sheet_to_txt:sc,sheet_to_json:tc,sheet_to_html:no,sheet_to_formulae:lc,sheet_to_row_object_array:tc,sheet_get_cell:fc,book_new:hc,book_append_sheet:pc,book_set_sheet_visibility:dc,cell_set_number_format:mc,cell_set_hyperlink:vc,cell_set_internal_link:gc,cell_add_comment:bc,sheet_set_array_formula:wc,consts:{SHEET_VISIBLE:0,SHEET_HIDDEN:1,SHEET_VERY_HIDDEN:2}};if(typeof parse_xlscfb!=="undefined")e.parse_xlscfb=parse_xlscfb;e.parse_zip=Ao;e.read=$o;e.readFile=zo;e.readFileSync=zo;e.write=Ko;e.writeFile=Zo;e.writeFileSync=Zo;e.writeFileAsync=ec;e.utils=yc;e.writeXLSX=Jo;e.writeFileXLSX=Qo;e.SSF=We;if(typeof __stream!=="undefined")e.stream=__stream;if(typeof Ye!=="undefined")e.CFB=Ye;if(typeof require!=="undefined"){var kc=undefined;if((kc||{}).Readable)set_readable(kc.Readable)}}if(typeof exports!=="undefined")make_xlsx_lib(exports);else if(typeof module!=="undefined"&&module.exports)make_xlsx_lib(module.exports);else if(typeof define==="function"&&define.amd)define("xlsx",function(){if(!XLSX.version)make_xlsx_lib(XLSX);return XLSX});else make_xlsx_lib(XLSX);if(typeof window!=="undefined"&&!window.XLSX)try{window.XLSX=XLSX}catch(e){}
 </script>
 <script>
-const VERSAO = "v5.2";
+const VERSAO = "v5.3";
 const EXEMPLO = {"PRODUTOS JAPONESES": ["Ajinomoto", "Arroz Sushi - 5kg", "Banchá - Pacote 200gr", "Espaguete Nissim - Un", "Gengibre em conserva - Cx", "Gergelim Branco - 1kg", "Gergelim Preto - 1kg", "Gás De Maçarico - lata", "Hashi - pacote com 100un", "Hondashi - 500gr", "Missô - 1kg", "Nori - Pacote 50 folhas", "Penne", "Sakê Cozinha - BB 5 litros", "Shoyo - 20 litros", "Sudare / Moedor De Ger.", "Tonkatsu - BB 5 litros", "Vinagre para Sushi - 5Lt", "Wassabi - 1kg", "Óleo De Gergelim - 1Lt", "Caldo de Legumes - 1Kg", "Castanha de cajú picada", "Molho Agridoce - 5Lt", "Molho Tonkatsu - 5Lt", "Gengibre em calda - 1,250Lt"], "EMBALAGENS": ["Embalagem Mei-105 250ml", "Embalagem Mei-105 500ml", "Embalagem Mei-110 460ml", "Embalagem Mei-160 900ml", "Bandeja Mo90f-2 Funda", "Tampa MO90", "Pote Termico P3 600ml", "Tampa Termico P3 600ml", "Copo Termico 350ml", "Tampa P/copo Termico 35", "Pote Termico Cps 110ml", "Tampa Termico Cps 110ml", "Embalagem Temaki Go908", "Embalagem Oriental Go9", "Pote Shoyo", "Selo / Lacre Pequeno 75m", "Embalagem POKE 750ml", "Sacolas delivery P - pct", "Sacolas delivery G - pct"], "MATERIAL DE LIMPEZA": ["Bobina Média - Un", "Bobina Pequena - Un", "Bobina Grande - Un", "Bombril - Un", "Cloro - BB 5Lt", "Desinfetante - BB 5Lt", "Detergente - Un", "Sanitizante (cloro Hortifruti)", "Esponja - Un", "Fibraco - Un", "Filme Pvc - Un", "Guardanapo Cozinha - Un", "Guardanapo Salão - Un", "Luvas - Cx", "Papel Alumínio - Rolo", "Perfex SUSHIBAR - Un", "Perfex SALÃO - Un", "Rodo - Un", "Sabão Pastoso - Un", "Saco De Lixo 200lts - Un", "Saco De Lixo 40lts - Un", "Saco De Pano - Un", "Sacolas para delivery - Un", "Porta talher - Pct", "Sapólio", "Toalha de papel cozinha - Un", "Touca - Un", "Vassoura - Un", "Álcool - 1Lt", "Álcool Em Gel - BB 5Lt", "Durex delivery - Un", "Etiqueta de Balança - Un", "Lacre sacola delivery - Rolo"], "PRODUTOS MERCEARIA": ["Adoçante Sachet", "Arroz Branco - 1Kg", "Arroz Funcionário - 1Kg", "Azeite E. Virgem - 500ml", "Açúcar - 1Kg", "Açúcar Sachet", "Bifum - Un", "Biscoito Maisena - Un", "Cacau Em Pó - 500g", "Café - 500g", "Caldo Carne - 1Kg", "Caldo Frango - 1Kg", "Castanha Do Pará", "Champignon", "Chantilly - 1Lt", "Chocolate Barra - 2kg", "Chocolate Em Pó - 1Kg", "Copos Desc. Funcionário", "Corante - Un", "Creme De Leite - Un", "Espaguete Cliente - 500g", "Espeto Camarão - Un", "Extrato De Tomate - 4,1Kg", "Farfalle", "Farinha De Trigo - 1Kg", "Farinha Mesa - 1Kg", "Feijão - 1Kg", "Fermento Em Pó - 250g", "Fetuccine - 500g", "Goiabada - Un", "Leite Condensado - Un", "Leite De Côco - 1Lt", "Leite Integral - 1Lt", "Maionese - 3Kg", "Maisena - Un", "Margarina Balde - 14kg", "Milho Lata - Un", "Mostarda - BB 3Kg", "Palito - Cx", "Panko - 1Kg", "Sal - 1Kg", "Sal Sachet", "Somen", "Suco De Maracujá - 500ml", "Tabasco - Un", "Vinagre Branco - 750ml", "Vinhos Cozinha - 1Lt", "Óleo - 14,5kg", "Óleo Composto - 500ml", "Mel - Un", "Espaguete funcionário - 1kg"]};
 const CONTAGENS = {"BEBIDAS": [{"nome": "AGUA SEM GAS 361ML_PACK 12UN", "parTxt": "15", "parNum": 15, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "AGUA COM GAS 361ML_PACK 12UN", "parTxt": "15", "parNum": 15, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "MIX PRATA GINGER 269ML_PACK 6UN", "parTxt": "4", "parNum": 4, "unidade": "PACK", "fator": 6, "oculto": false}, {"nome": "COCA NORMAL 350ML_PACK 12UN", "parTxt": "20", "parNum": 20, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "COCA ZERO 350ML_PACK 12UN", "parTxt": "20", "parNum": 20, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "MATE  NATURAL 300ML_PACK 12UN", "parTxt": "8", "parNum": 8, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "MATE  NATURAL ZERO 300ML_PACK 12UN", "parTxt": "3", "parNum": 3, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "MATE LIMAO 300ML_PACK 12UN", "parTxt": "8", "parNum": 8, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "MATE LIMAO ZERO 300ML_PACK 12UN", "parTxt": "3", "parNum": 3, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "ICE TEA PESSEGO 300ML_PACK 12UN", "parTxt": "2", "parNum": 2, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "ICE TEA PESSEGO ZERO 300ML_PACK 12UN", "parTxt": "2", "parNum": 2, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "ICE TEA LIMÃO 300ML_PACK 12UN", "parTxt": "2", "parNum": 2, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "ICE TEA LIMÃO ZERO 300ML_PACK 12UN", "parTxt": "2", "parNum": 2, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "AGUA TONICA 350ML_PACK 12UN", "parTxt": "4", "parNum": 4, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "AGUA TONICA ZERO 350ML_PACK 12UN", "parTxt": "4", "parNum": 4, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "SPRITE 350ML_PACK 12UN", "parTxt": "3", "parNum": 3, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "CITRUS 350ML_PACK 12UN", "parTxt": "3", "parNum": 3, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "GUARANA ZERO 350ML_PACK 12UN", "parTxt": "7", "parNum": 7, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "GUARANA NORMAL 350ML_PACK 12UN", "parTxt": "7", "parNum": 7, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "H2O 500ML_PACK 12UN", "parTxt": "5", "parNum": 5, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "CHOPP PILSEN", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CERVEJA HEINEKEN ZERO PACK_PACK 24UN", "parTxt": "1", "parNum": 1, "unidade": "PACK", "fator": 24, "oculto": false}, {"nome": "CERVEJA HEINEKEN PACK_PACK 24UN", "parTxt": "3", "parNum": 3, "unidade": "PACK", "fator": 24, "oculto": false}, {"nome": "CERVEJA BUDWEISER PACK_PACK 24UN", "parTxt": "1", "parNum": 1, "unidade": "PACK", "fator": 24, "oculto": false}, {"nome": "CERVEJA BUDWEISER ZERO PACK_PACK 24UN", "parTxt": "1", "parNum": 1, "unidade": "PACK", "fator": 24, "oculto": false}, {"nome": "CERVEJA CORONA PACK_PACK 24UN", "parTxt": "1", "parNum": 1, "unidade": "PACK", "fator": 24, "oculto": false}, {"nome": "CERVEJA STTELA ARTOIS PACK_PACK 24UN", "parTxt": "1", "parNum": 1, "unidade": "PACK", "fator": 24, "oculto": false}, {"nome": "CERVEJA COLORADO APPIA CX 12UN_PACK 12UN", "parTxt": "1", "parNum": 1, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "CERVEJA HOEGARDEN CX 12UN_PACK 12UN", "parTxt": "1", "parNum": 1, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "SAKE KURA PCKS 2 LITRO", "parTxt": "", "parNum": null, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SAKE HAKUSHIKA TRADICIONAL", "parTxt": "", "parNum": null, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SAKE HAKUSHIKA JUNMAI CHOKARA", "parTxt": "", "parNum": null, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SAKE HAKUSHIKA YAMADANISHIKI", "parTxt": "", "parNum": null, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SAKE HAKUSHIKA DAIGINJO CHERRY 720ML", "parTxt": "", "parNum": null, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SAKE HAKUSHI.NAMACHOZO 300ML", "parTxt": "", "parNum": null, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SAKE HAKUSHIKA JOSEN LT180ML", "parTxt": "", "parNum": null, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SAKE HAKUSHIKA TOKUSEN JUNMAI", "parTxt": "", "parNum": null, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SAKE AZUMAKIRI DOURADO - CX_PACK 12UN", "parTxt": "2", "parNum": 2, "unidade": "PACK", "fator": 12, "oculto": false}, {"nome": "LICOR PESSEGO", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "LICOR CASSIS", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "LICOR CURAÇAU TRIPLE SEC", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "COINTREAU", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "LICOR 43", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FRANGELICO", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MONIN / GRENADINE", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MONIN / CHA PRETO C/ LIMÃO", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MONIN / TANGERINA FABBRI", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MONIN / AMORA", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MONIN / MENTA VERDE", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FABRI / MELA VERDE(GREEN APPLE)", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FABRI / FRAGOLA(STRAWBERRY)", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FABRI / LIMONE(LEMON)", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FABRI / TROPICAL BLU", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FABRI / ZENZERO(GINGER)", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FABRI / CRANBERRY", "parTxt": "2", "parNum": 2, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FABRI / MANGA", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FABRI / MARACUJA", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "RUM MONTILA / BACARDI PRATA", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "VODKA SMINORFF", "parTxt": "4", "parNum": 4, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "VODKA ABSOLUT", "parTxt": "2", "parNum": 2, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CACHAÇA 51", "parTxt": "2", "parNum": 2, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "GIN LARIOS", "parTxt": "3", "parNum": 3, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "TEQUILA JOSE CUERVO PRATA", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "APEROL", "parTxt": "2", "parNum": 2, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "WHISKY RED LABEL", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "WHISKY BLACK LABEL", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "WHISKY CHIVAS REGAL", "parTxt": "1", "parNum": 1, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "DECAFFEINATO_PACK 50UN", "parTxt": "1", "parNum": 1, "unidade": "PACK", "fator": 50, "oculto": false}, {"nome": "RISTRETTO_PACK 50UN", "parTxt": "2", "parNum": 2, "unidade": "PACK", "fator": 50, "oculto": false}, {"nome": "EXPRESSO FORTE_PACK 50UN", "parTxt": "2", "parNum": 2, "unidade": "PACK", "fator": 50, "oculto": false}, {"nome": "LEGGERO_PACK 50UN", "parTxt": "2", "parNum": 2, "unidade": "PACK", "fator": 50, "oculto": false}, {"nome": "FINEZZO_PACK 50UN", "parTxt": "2", "parNum": 2, "unidade": "PACK", "fator": 50, "oculto": false}, {"nome": "LATA LICHIA", "parTxt": "12", "parNum": 12, "unidade": "UN", "fator": 1, "oculto": false}], "SECOS": [{"nome": "AÇUCAR REFINADO_FARDO 10UN", "parTxt": "70 KG", "parNum": 70.0, "unidade": "FARDO", "fator": 10, "oculto": false}, {"nome": "SAL_FARDO 10UN", "parTxt": "10 KG", "parNum": 10.0, "unidade": "FARDO", "fator": 10, "oculto": false}, {"nome": "AJINOMOTO_FARDO 10UN", "parTxt": "10 KG", "parNum": 10.0, "unidade": "FARDO", "fator": 10, "oculto": false}, {"nome": "ARROZ BRANCO_FARDO 10UN", "parTxt": "10 KG", "parNum": 10.0, "unidade": "FARDO", "fator": 10, "oculto": false}, {"nome": "ARROZ PARBORIZADO_FARDO 10UN", "parTxt": "10 KG", "parNum": 10.0, "unidade": "FARDO", "fator": 10, "oculto": false}, {"nome": "ARROZ SUSHI_FARDO 6UN", "parTxt": "120 KG", "parNum": 120.0, "unidade": "FARDO", "fator": 6, "oculto": false}, {"nome": "ARROZ ARBÓRIO", "parTxt": "4 KG", "parNum": 4.0, "unidade": "KG", "fator": 1, "oculto": false}, {"nome": "FEIJÃO_FARDO 10UN", "parTxt": "10 KG", "parNum": 10.0, "unidade": "FARDO", "fator": 10, "oculto": false}, {"nome": "FARINHA DE TRIGO_FARDO 10UN", "parTxt": "50 KG", "parNum": 50.0, "unidade": "FARDO", "fator": 10, "oculto": false}, {"nome": "FARINHA DE MANDIOCA_FARDO 10UN", "parTxt": "10 KG", "parNum": 10.0, "unidade": "FARDO", "fator": 10, "oculto": false}, {"nome": "PANKO", "parTxt": "12 UN", "parNum": 12.0, "unidade": "KG", "fator": 1, "oculto": false}, {"nome": "CAFÉ EM PÓ", "parTxt": "10 UN", "parNum": 10.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MATE NATURAL", "parTxt": "3 UN", "parNum": 3.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "ESPAGUETE DE SEMOLA", "parTxt": "7 UN", "parNum": 7.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "ESPAGUETE NISSIM_PACK 20UN", "parTxt": "80 UN", "parNum": 80.0, "unidade": "PACK", "fator": 20, "oculto": false}, {"nome": "AZEITE EXTRA VIRGEM", "parTxt": "4 UN", "parNum": 4.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "AZEITE TRUFADO", "parTxt": "2 UN", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "TABASCO", "parTxt": "2 UN", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MEL", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MOEDOR DE GERGELIM", "parTxt": "2 UN", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "VINAGRE BALSÂMICO", "parTxt": "2 UN", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "WASSABI", "parTxt": "5 UN", "parNum": 5.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MISSÔ", "parTxt": "5 UN", "parNum": 5.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "HONDASHI", "parTxt": "4 UN", "parNum": 4.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "GERGELIM BRANCO", "parTxt": "3 UN", "parNum": 3.0, "unidade": "KG", "fator": 1, "oculto": false}, {"nome": "CALDO DE LEGUMES", "parTxt": "2 UN", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "GERGELIM PRETO", "parTxt": "3 UN", "parNum": 3.0, "unidade": "KG", "fator": 1, "oculto": false}, {"nome": "BANCHÁ", "parTxt": "2 UN", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "BIFUM", "parTxt": "4 UN", "parNum": 4.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SOMEM", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CORANTE VERMELHO", "parTxt": "4 UN", "parNum": 4.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FLOR DE SAL", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "ÓLEO DE GERGELIM", "parTxt": "2 UN", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "ESTEIRA BAMBU P/ SUSHI", "parTxt": "5 UN", "parNum": 5.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "ESPETO DE BAMBU 15 CM", "parTxt": "5 UN", "parNum": 5.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SACO DE LIXO 100LTS", "parTxt": "4 PCT", "parNum": 4.0, "unidade": "PCT", "fator": 1, "oculto": false}, {"nome": "ESPETO DE BAMBU 21 CM", "parTxt": "5 UN", "parNum": 5.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FETUCCINE", "parTxt": "6 UN", "parNum": 6.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SPAGHETTI", "parTxt": "6 UN", "parNum": 6.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "PENNE", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FUZILLI", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FARFALLE", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "AÇUCAR MASCAVO", "parTxt": "1 KG", "parNum": 1.0, "unidade": "KG", "fator": 1, "oculto": false}, {"nome": "CALDO DE CARNE", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CALDO DE GALINHA", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FERMENTO EM PÓ", "parTxt": "16 UN", "parNum": 16.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "GOIABADA", "parTxt": "6 UN", "parNum": 6.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "LEITE CONDENSADO_CAIXA 27UN", "parTxt": "27 UN", "parNum": 27.0, "unidade": "CAIXA", "fator": 27, "oculto": false}, {"nome": "LEITE DE CÔCO", "parTxt": "6 LT", "parNum": 6.0, "unidade": "LT", "fator": 1, "oculto": false}, {"nome": "LEITE INTEGRAL_CAIXA 12UN", "parTxt": "24 LT", "parNum": 24.0, "unidade": "CAIXA", "fator": 12, "oculto": false}, {"nome": "CHANTILLY / CHANTY MIX", "parTxt": "4 LT", "parNum": 4.0, "unidade": "LT", "fator": 1, "oculto": false}, {"nome": "CREME DE LEITE PASTEUR._CAIXA 27UN", "parTxt": "27 UN", "parNum": 27.0, "unidade": "CAIXA", "fator": 27, "oculto": false}, {"nome": "MAIONESE", "parTxt": "6 UN", "parNum": 6.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "AMIDO DE MILHO", "parTxt": "6 UN", "parNum": 6.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "BISCOITO MAISENA", "parTxt": "20 UN", "parNum": 20.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CACAU", "parTxt": "2 UN", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CHOCOLATE BRANCO", "parTxt": "2 UN", "parNum": 2.0, "unidade": "BARRA", "fator": 1, "oculto": false}, {"nome": "CHOCOLATE MEIO AMARGO", "parTxt": "3 UN", "parNum": 3.0, "unidade": "BARRA", "fator": 1, "oculto": false}, {"nome": "CHOCOLATE EM PÓ", "parTxt": "2 UN", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "EXTRATO DE TOMATE", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MILHO EM CONSERVA", "parTxt": "6 UN", "parNum": 6.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "ERVILHA EM CONSERVA", "parTxt": "6 UN", "parNum": 6.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MOSTARDA", "parTxt": "1 BB", "parNum": 1.0, "unidade": "BB", "fator": 1, "oculto": false}, {"nome": "ÓLEO COMPOSTO_CAIXA 12UN", "parTxt": "12 UN", "parNum": 12.0, "unidade": "CAIXA", "fator": 12, "oculto": false}, {"nome": "VINAGRE BRANCO_CAIXA 12UN", "parTxt": "24 UN", "parNum": 24.0, "unidade": "CAIXA", "fator": 12, "oculto": false}, {"nome": "ALCAPARRAS", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CHAMPIGNON EM CONSERVA", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "PIMENTA BIQUINHO", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SUCO DE MARACUJÁ", "parTxt": "6 UN", "parNum": 6.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "VINHO BRANCO SECO", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SAKE AZUMA DOURADO_CAIXA 12UN", "parTxt": "24 UN", "parNum": 24.0, "unidade": "CAIXA", "fator": 12, "oculto": false}, {"nome": "VINHO TINTO SECO", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "COLORAU", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "PIMENTA PRETA EM GRÃO", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "PIMENTA PRETA EM PÓ", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CANELA EM PÓ", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CANELA EM PAU", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "AÇAFRÃO", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "ORÉGANO", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CASTANHA DE CAJÚ PICADA", "parTxt": "1 KG", "parNum": 1.0, "unidade": "KG", "fator": 1, "oculto": false}, {"nome": "CASTANHA DO PARÁ", "parTxt": "1 KG", "parNum": 1.0, "unidade": "KG", "fator": 1, "oculto": false}, {"nome": "FUNGHI SECO", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "COMINHO", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "PASSAS PRETA", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CEREJA EM CONSERVA", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "AÇUCAR DEMERARA", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "AÇUCAR SACHET", "parTxt": "1 CX", "parNum": 1.0, "unidade": "CX", "fator": 1, "oculto": false}, {"nome": "ADOÇANTE SACHET", "parTxt": "1 CX", "parNum": 1.0, "unidade": "CX", "fator": 1, "oculto": false}, {"nome": "PALITO SACHET", "parTxt": "1 CX", "parNum": 1.0, "unidade": "CX", "fator": 1, "oculto": false}, {"nome": "SAL SACHET", "parTxt": "1 CX", "parNum": 1.0, "unidade": "CX", "fator": 1, "oculto": false}, {"nome": "GENGIBRE EM CONSERVA", "parTxt": "20 KG", "parNum": 20.0, "unidade": "CX", "fator": 1, "oculto": false}, {"nome": "SAKÊ COZINHA", "parTxt": "2 BB", "parNum": 2.0, "unidade": "BB", "fator": 1, "oculto": false}, {"nome": "TONKATSU", "parTxt": "2 BB", "parNum": 2.0, "unidade": "BB", "fator": 1, "oculto": false}, {"nome": "AMARENA FABBRI (CEREJA)", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "GENGIBRE FABBRI EM CALDA", "parTxt": "1 UN", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "NORI", "parTxt": "20 UN", "parNum": 20.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MARGARINA BALDE", "parTxt": "1 BALDE", "parNum": 1.0, "unidade": "BALDE", "fator": 1, "oculto": false}, {"nome": "OLEO DE ALGODÃO", "parTxt": "4 BALDE", "parNum": 4.0, "unidade": "BALDE", "fator": 1, "oculto": false}, {"nome": "VINAGRE P/ SUSHI", "parTxt": "2 BB", "parNum": 2.0, "unidade": "BB", "fator": 1, "oculto": false}, {"nome": "SHOYO LIGHT", "parTxt": "1 BB", "parNum": 1.0, "unidade": "BB", "fator": 1, "oculto": false}, {"nome": "SHOYO", "parTxt": "6 BB", "parNum": 6.0, "unidade": "BB", "fator": 1, "oculto": false}, {"nome": "KETCHUP", "parTxt": "2 BB", "parNum": 2.0, "unidade": "BB", "fator": 1, "oculto": false}, {"nome": "AGRIDOCE", "parTxt": "3 BB", "parNum": 3.0, "unidade": "BB", "fator": 1, "oculto": false}, {"nome": "FUBÁ", "parTxt": "10 UN", "parNum": 10.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "MATTE LEÃO NATURAL 250GR", "parTxt": "4 UN", "parNum": 4.0, "unidade": "UN", "fator": 1, "oculto": false}], "LIMPEZA": [{"nome": "PERFEX SALÃO", "parTxt": "1", "parNum": 1.0, "unidade": "ROLO", "fator": 1, "oculto": false}, {"nome": "PERFEX SUSHI BAR", "parTxt": "2", "parNum": 2.0, "unidade": "ROLO", "fator": 1, "oculto": false}, {"nome": "FILME PVC", "parTxt": "4", "parNum": 4.0, "unidade": "ROLO", "fator": 1, "oculto": false}, {"nome": "BOBINA PICOTADA GRANDE", "parTxt": "4", "parNum": 4.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "BOBINA PICOTADA MÉDIA", "parTxt": "4", "parNum": 4.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "BOBINA PICOTADA PEQUENA", "parTxt": "8", "parNum": 8.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "PAPEL ALUMÍNIO", "parTxt": "6", "parNum": 6.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "PAPEL MANTEIGA", "parTxt": "4", "parNum": 4.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "INTERFOLHADO", "parTxt": "4", "parNum": 4.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "GUARDANAPO COZINHA", "parTxt": "30", "parNum": 30.0, "unidade": "PACOTE", "fator": 100, "oculto": false}, {"nome": "GUARDANAPO SALÃO", "parTxt": "30", "parNum": 30.0, "unidade": "PACOTE", "fator": 100, "oculto": false}, {"nome": "ÁLCOOL GEL", "parTxt": "1", "parNum": 1.0, "unidade": "BB", "fator": 1, "oculto": false}, {"nome": "SABONETE ANTISSÉPTICO 5LTS", "parTxt": "1", "parNum": 1.0, "unidade": "BB", "fator": 1, "oculto": false}, {"nome": "TOUCA", "parTxt": "2", "parNum": 2.0, "unidade": "PCT", "fator": 1, "oculto": false}, {"nome": "ESPONJA", "parTxt": "20", "parNum": 20.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "FIBRAÇO", "parTxt": "20", "parNum": 20.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "COLHER CAFÉ", "parTxt": "2", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "ECENCLOR (CLORO HORTIFRUTTI)", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SABÃO PASTOSO", "parTxt": "12", "parNum": 12.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "EMBALAGEM TALHER", "parTxt": "2", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "LUVAS", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "DIABO VERDE", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "ÓLEO DE PÉROBA", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "POLIFLOR", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SAPÓLIO", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "LIMPA CHAPA/FORNO/FOGÃO", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SODA CAUSTICA", "parTxt": "3", "parNum": 3.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "DETERGENTE", "parTxt": "72", "parNum": 72.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "ÁLCOOL", "parTxt": "12", "parNum": 12.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SACO DE LIXO 200LTS", "parTxt": "200", "parNum": 200.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SACO DE LIXO 40LTS", "parTxt": "200", "parNum": 200.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SACO DE PANO", "parTxt": "", "parNum": null, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "TOALHA DE PAPEL COZINHA", "parTxt": "16", "parNum": 16.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "BOMBRIL", "parTxt": "20", "parNum": 20.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SACOLAS", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "AMACIANTE", "parTxt": "2", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CANUDO", "parTxt": "7", "parNum": 7.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "COPO FUNCIONÁRIO", "parTxt": "25", "parNum": 25.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "CLORO", "parTxt": "6", "parNum": 6.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "DESINFETANTE", "parTxt": "2", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "RODO", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "VASSOURA", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "BOBINA IMPRESSORA CAIXA", "parTxt": "60", "parNum": 60.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "ETIQUETA BALANÇA60X40(FILIZOLA/TOLEDO)", "parTxt": "20", "parNum": 20.0, "unidade": "CX", "fator": 1, "oculto": false}, {"nome": "HASHI", "parTxt": "30", "parNum": 30.0, "unidade": "PACOTE", "fator": 100, "oculto": false}, {"nome": "EMBALAGEM MEI-105 250ML", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "EMBALAGEM MEI-105 500ML", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "EMBALAGEM MEI-110 460ML", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "EMBALAGEM MEI-160 900ML", "parTxt": "2", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "BANDEJA MO90F-2 FUNDA", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "TAMPA MO90", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "POTE TERMICO P3 600ML", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "TAMPA TERMICO P3 600ML", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "COPO TERMICO 350ML", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "TAMPA P/COPO TERMICO 350ML", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "POTE TERMICO CPS 110 ML", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "TAMPA TERMICO CPS 110 ML", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "EMBALAGEM TEMAKI GO908", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "EMBALAGEM ORIENTAL GO915", "parTxt": "1", "parNum": 1.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "POTE SHOYO", "parTxt": "2", "parNum": 2.0, "unidade": "UN", "fator": 1, "oculto": false}, {"nome": "SELO / LACRE PEQUENO 75MM", "parTxt": "10", "parNum": 10.0, "unidade": "UN", "fator": 1, "oculto": false}], "VINHOS": [{"nome": "CLASICO CHARDONNAY 187ML", "secao": "GARRAFAS  1/4  (187ML)", "oculto": false, "unidade": "UN"}, {"nome": "CLASICO MERLOT 187ML", "secao": "GARRAFAS  1/4  (187ML)", "oculto": false, "unidade": "UN"}, {"nome": "FRAY LEON  ROSE 187 ML", "secao": "GARRAFAS  1/4  (187ML)", "oculto": false, "unidade": "UN"}, {"nome": "FRAY LEON CHARDONNAY 187 ML", "secao": "GARRAFAS  1/4  (187ML)", "oculto": false, "unidade": "UN"}, {"nome": "FRAY LEON CABERNET SAUVIGNON 187 ML", "secao": "GARRAFAS  1/4  (187ML)", "oculto": false, "unidade": "UN"}, {"nome": "MORANDE CARMENERE TINTO 187ML", "secao": "GARRAFAS  1/4  (187ML)", "oculto": true, "unidade": "UN"}, {"nome": "MORANDE ROSE 187ML", "secao": "GARRAFAS  1/4  (187ML)", "oculto": true, "unidade": "UN"}, {"nome": "SELECION DE PARCELAS - ROSE  187ML", "secao": "GARRAFAS  1/4  (187ML)", "oculto": true, "unidade": "UN"}, {"nome": "SELECION DE PARCELAS - ROSE  187ML", "secao": "GARRAFAS  1/4  (187ML)", "oculto": true, "unidade": "UN"}, {"nome": "BONS VENTOS TINTO", "secao": "1/2 GARRAFAS (375 ML )", "oculto": false, "unidade": "UN"}, {"nome": "BONS VENTOS ROSE", "secao": "1/2 GARRAFAS (375 ML )", "oculto": false, "unidade": "UN"}, {"nome": "BONS VENTOS BRANCO  375ML", "secao": "1/2 GARRAFAS (375 ML )", "oculto": false, "unidade": "UN"}, {"nome": "FRAY LEON CARMERNERE 375 ML", "secao": "1/2 GARRAFAS (375 ML )", "oculto": false, "unidade": "UN"}, {"nome": "FRAY LEON SAUVIGNON BLANC 375 ML", "secao": "1/2 GARRAFAS (375 ML )", "oculto": false, "unidade": "UN"}, {"nome": "MANCURA ETNIA CABERNET SAUVIGNON 375ML", "secao": "1/2 GARRAFAS (375 ML )", "oculto": false, "unidade": "UN"}, {"nome": "MANCURA ETNIA SAUVIGNON BLANC 375ML", "secao": "1/2 GARRAFAS (375 ML )", "oculto": false, "unidade": "UN"}, {"nome": "MORANDE LATE HARVEST SAUVIGNON BLANC 375 ML", "secao": "1/2 GARRAFAS (375 ML )", "oculto": false, "unidade": "UN"}, {"nome": "RESERVA CARMENERE  375ML", "secao": "1/2 GARRAFAS (375 ML )", "oculto": true, "unidade": "UN"}, {"nome": "VENTISQUERO RESERVA SAUVIGNON BLANC  375ML", "secao": "1/2 GARRAFAS (375 ML )", "oculto": true, "unidade": "UN"}, {"nome": "BENJAMIN CHARDONNAY 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "MANCURA ETNIA CHARDONNAY 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "BENJAMIN TORRONTES 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "SIEGEL SAUVIGNON BLANC", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "SÃO MIGUEL BRANCO 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "SÃO MIGUEL ROSE", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "CLASICO CHARDONNAY 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "CICONIA BRANCO 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "CLASICO SAUVIGNON BLANC 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "MANCURA ETNIA SAUVIGNON BLANC 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "CICONIA ROSE", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "SAN TELMO CHARDONNAY 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "CALIA PINOT GRIGIO 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "ALBERT BICHOT 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": false, "unidade": "UN"}, {"nome": "CLASICO SAUVIGNON BLANC 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": true, "unidade": "UN"}, {"nome": "ERRAZURIZ CHARDONNAY 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": true, "unidade": "UN"}, {"nome": "FRANC BEAUSEJOUR BORDEAUX BRANCO 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": true, "unidade": "UN"}, {"nome": "MANCURA ETNIA  CHARDONNAY 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": true, "unidade": "UN"}, {"nome": "MANCURA ETNIA SAUVIGNON BLANC 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": true, "unidade": "UN"}, {"nome": "SEL. DE PARCELAS SAUVIGNON BLANC 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": true, "unidade": "UN"}, {"nome": "TANTHEUE CHARDONNAY 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": true, "unidade": "UN"}, {"nome": "TANTHEUE ROSE 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": true, "unidade": "UN"}, {"nome": "TANTHEUE SAUVIGNON BLANC 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": true, "unidade": "UN"}, {"nome": "TERRA PURA SAUVIGNON BLANC 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": true, "unidade": "UN"}, {"nome": "TERRAPURA CHARDONNAY 750ML", "secao": "BRANCO GARRAFAS (750 ML)", "oculto": true, "unidade": "UN"}, {"nome": "FRAY LEON CABERNET SAUVIGNON 750 ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "BENJAMIN CABERNET SAUVIGNON 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "FRAY LEON CARMERNERE 750 ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "SIEGEL CARMENERE 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "MANCURA ETNIA CABERNET SAUVIGNON 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "SIEGEL CABERNET SAUVIGNON 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "MANCURA ETINIA MERLOT 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "BENJAMIN ROSE", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "INCA MALBEC 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "SIEGEL CABERNET SAUVIGNON 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "SAN TELMO MALBEC 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "CICONIA TINTO 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "CRIOS MALBEC TINTO 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "ERRAZURIZ CABERNET SAUVIGNON 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "ERRAZURIZ CARMENERE 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "FRANC BEAUSEJOUR BORDEAUX TINTO 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "KALFU RESERVA MOLU PINOT NOIR TINTO 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "LE CASINE PRIMITIVO TINTO 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "LE CASINE SANGIOVESE TINTO 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "MANCURA ETNIA CABERNET SAUVIGNON 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "MANCURA ETNIA CARMENERE 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "MANCURA ETNIA ROSE 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "SEL. DE PARCELAS CABERNET SAUVIGNON 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "TANTEHUE CARMENERE TINTO 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "TANTHEUE CABERNET SAUVIGNON 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "TERRA PURA CARMENERE 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "VENTISQUERO CLASICO CAB SAUVIGNON 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "VENTISQUERO CLASICO CARMENERE 750ML", "secao": "TINTOS GARRAFAS (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "ESPUMANTE POETICA", "secao": "ESPUMANTES (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "ESPUMANTE NOCHETERNA BRUT 750ML", "secao": "ESPUMANTES (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "ESPUMANTE BENJAMIM", "secao": "ESPUMANTES (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "LA ROCHE BRUT ROSE 750ML", "secao": "ESPUMANTES (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "LA ROCHE BRUT 750ML", "secao": "ESPUMANTES (750 ML )", "oculto": false, "unidade": "UN"}, {"nome": "LA ROCHE BRUT 750ML", "secao": "ESPUMANTES (750 ML )", "oculto": true, "unidade": "UN"}, {"nome": "NOCTURNO ROSE 750ML", "secao": "ESPUMANTES (750 ML )", "oculto": true, "unidade": "UN"}]};
 const REQCAT = {"BEBIDAS": [{"secao": "BEBIDAS SEM ÁLCOOL", "itens": ["AGUA SEM GAS 361ML_PACK 12UN", "AGUA COM GAS 361ML_PACK 12UN", "MIX PRATA GINGER 269ML_PACK 6UN", "COCA NORMAL 350ML_PACK 12UN", "COCA ZERO 350ML_PACK 12UN", "MATE  NATURAL 300ML_PACK 12UN", "MATE  NATURAL ZERO 300ML_PACK 12UN", "MATE LIMAO 300ML_PACK 12UN", "MATE LIMAO ZERO 300ML_PACK 12UN", "ICE TEA PESSEGO 300ML_PACK 12UN", "ICE TEA PESSEGO ZERO 300ML_PACK 12UN", "ICE TEA LIMÃO 300ML_PACK 12UN", "ICE TEA LIMÃO ZERO 300ML_PACK 12UN", "AGUA TONICA 350ML_PACK 12UN", "AGUA TONICA ZERO 350ML_PACK 12UN", "SPRITE 350ML_PACK 12UN", "CITRUS 350ML_PACK 12UN", "GUARANA ZERO 350ML_PACK 12UN", "GUARANA NORMAL 350ML_PACK 12UN", "H2O 500ML_PACK 12UN"]}, {"secao": "BEBIDAS ALCOÓLICAS", "itens": ["APEROL", "CACHAÇA 51", "CERVEJA BUDWEISER PACK_PACK 24UN", "CERVEJA BUDWEISER ZERO PACK_PACK 24UN", "CERVEJA COLORADO APPIA CX 12UN_PACK 12UN", "CERVEJA CORONA PACK_PACK 24UN", "CERVEJA HEINEKEN PACK_PACK 24UN", "CERVEJA HEINEKEN ZERO PACK_PACK 24UN", "CERVEJA STTELA ARTOIS PACK_PACK 24UN", "WHISKY CHIVAS REGAL", "CHOPP PILSEN", "COINTREAU", "FRANGELICO", "GIN LARIOS", "RUM MONTILA / BACARDI PRATA", "TEQUILA JOSE CUERVO PRATA", "VINHO LATA TTO", "VODKA ABSOLUT", "VODKA SMINORFF", "WHISKY BLACK LABEL", "WHISKY RED LABEL"]}, {"secao": "LICOR", "itens": ["LICOR 43", "LICOR CASSIS", "LICOR CURAÇAU BLUE", "LICOR CURAÇAU TRIPLE SEC", "LICOR MENTA", "LICOR PESSEGO"]}, {"secao": "XAROPE", "itens": ["FABRI / CRANBERRY", "FABRI / FRAGOLA(STRAWBERRY)", "FABRI / LIMONE(LEMON)", "FABRI / MANGA", "FABRI / MELA VERDE(GREEN APPLE)", "FABRI / TROPICAL BLU", "FABRI / ZENZERO(GINGER)", "MONIN / TANGERINA FABBRI", "MONIN / AMORA", "MONIN / CHA PRETO C/ LIMÃO", "MONIN / GRENADINE"]}, {"secao": "SAKÊ", "itens": ["SAKE AZUMAKIRI DOURADO - CX_PACK 12UN", "SAKE HAKUSHIKA JOSEN LT180ML", "SAKE HAKUSHIKA JUNMAI CHOKARA", "SAKE HAKUSHI.NAMACHOZO 300ML", "SAKE HAKUSHIKA TOKUSEN JUNMAI", "SAKE HAKUSHIKA TRADICIONAL", "SAKE HAKUSHIKA DAIGINJO CHERRY 720ML", "SAKE HAKUSHIKA YAMADANISHIKI", "SAKE KURA PCKS 2 LITRO"]}, {"secao": "CAFÉ E CHÁ", "itens": ["DECAFFEINATO_PACK 50UN", "EXPRESSO FORTE_PACK 50UN", "FINEZZO_PACK 50UN", "LEGGERO_PACK 50UN", "RISTRETTO_PACK 50UN", "MATE NATURAL EM PO", "MATTE LEÃO EM PO"]}, {"secao": "ENLATADOS", "itens": ["CEREJA EM CONSERVA", "LATA LICHIA"]}], "VINHOS": [{"secao": "GARRAFAS  1/4  (187ML)", "itens": ["MORANDE CABERNET TINTO 187ML", "CLASICO CHARDONNAY 187ML", "CLASICO MERLOT 187ML", "MANCURA CABERNET SAUVIGNON  187ML", "MANCURA SAUVIGNON BLANC 187ML", "MORANDE CARMENERE TINTO 187ML", "FRAY LEON  ROSE 187 ML", "FRAY LEON CHARDONNAY 187 ML", "MORANDE ROSE 187ML", "FRAY LEON CABERNET SAUVIGNON 187 ML", "SELECION DE PARCELAS - ROSE  187ML", "SELECION DE PARCELAS - ROSE  187ML"]}, {"secao": "1/2 GARRAFAS (375 ML )", "itens": ["MANCURA SAUVIGNON BLANC 375ML", "CALLIA MALBEC TINTO  375ML", "MANCURA CABERNET SAUVIGNON   375ML", "QUINTA BONS TINTO  375ML", "QUINTA DE BONS VENTOS BRANCO  375ML", "QUINTA DE BONS VENTOS ROSE  375ML", "FRAY LEON CARMERNERE 375 ML", "FRAY LEON SAUVIGNON BLANC 375 ML", "MORANDE LATE HARVEST SAUVIGNON BLANC 375 ML", "RESERVA CARMENERE  375ML", "VENTISQUERO RESERVA SAUVIGNON BLANC  375ML"]}, {"secao": "BRANCO GARRAFAS (750 ML)", "itens": ["ANUBIS ROSE 750ML", "MORANDE TERRARUM RESERVA  ROSE 750ML", "BENJAMIN NIETO SENETINER  ROSE 750ML", "S DE SIEGEL CHARDONNAY", "S DE SIEGEL SAUVIGNON BLANC", "CALLIA CHARDONNAY 750ML", "CALLIA PINOT GRIGIO 750ML", "CALLIA ROSE 750ML", "CLASICO CHARDONNAY 750ML", "CLASICO ROSE 750ML", "CLASICO SAUVIGNON BLANC 750ML", "ERRAZURIZ CHARDONNAY 750ML", "FRANC BEAUSEJOUR BORDEAUX BRANCO 750ML", "MANCURA ETNIA  CHARDONNAY 750ML", "MANCURA ETNIA SAUVIGNON BLANC 750ML", "SEL. DE PARCELAS SAUVIGNON BLANC 750ML", "TANTHEUE CHARDONNAY 750ML", "TANTHEUE ROSE 750ML", "TANTHEUE SAUVIGNON BLANC 750ML", "TERRA PURA SAUVIGNON BLANC 750ML", "MORANDE TERRARUM SAUVIGNON BLANC 750ML", "MORANDE TERRARUM RES  CHARDONNAY 750ML", "TERRAPURA CHARDONNAY 750ML"]}, {"secao": "TINTOS GARRAFAS (750 ML )", "itens": ["ANUBIS TINTO 750ML", "SOLEDEPEÑAS 750 ML", "S DE SIEGEL CARMENERE 750 ML", "S DE SIEGEL MERLOT 750 ML", "MANCURA ETNIA MERLOT 750 ML", "SIEGEL CABERNET SAUVIGNON 750 ML", "CIRCUS CABERNET SAUVIGNON 750ML", "CLASICO MERLOT TINTO 750ML", "CRIOS MALBEC TINTO 750ML", "ERRAZURIZ CABERNET SAUVIGNON 750ML", "ERRAZURIZ CARMENERE 750ML", "FRANC BEAUSEJOUR BORDEAUX TINTO 750ML", "KALFU RESERVA MOLU PINOT NOIR TINTO 750ML", "LE CASINE PRIMITIVO TINTO 750ML", "LE CASINE SANGIOVESE TINTO 750ML", "MANCURA ETNIA CABERNET SAUVIGNON 750ML", "VENTISQUERO ALMA DE LOS ANDES CARMENERE", "MANCURA ETNIA CARMENERE 750ML", "MANCURA ETNIA ROSE 750ML", "SEL. DE PARCELAS CABERNET SAUVIGNON 750ML", "TANTEHUE CARMENERE TINTO 750ML", "TANTHEUE CABERNET SAUVIGNON 750ML", "TERRA PURA CARMENERE 750ML", "VENTISQUERO CLASICO CAB SAUVIGNON 750ML", "VENTISQUERO CLASICO MERLOT 750ML"]}, {"secao": "ESPUMANTES (750 ML )", "itens": ["ESPUMANTE LA ROCHE BRUT ROSE 750ML", "ESPUMANTE BELLUSSI  750ML", "ESPUMANTE NOCHETERNA BRUT 750ML", "ESPUMANTE NOCTURNO BRUT 750ML", "LA ROCHE BRUT 750ML", "NOCTURNO ROSE 750ML"]}]};
@@ -505,6 +517,9 @@ function catsContagem(func){
 // Vazio/ausente = só a própria categoria do produto (comportamento atual).
 function secoesDe(p){ return (Array.isArray(p.secoes)&&p.secoes.length)?p.secoes:[p.catId]; }
 function prodEmCat(p,catId){ return secoesDe(p).some(c=>String(c)===String(catId)); }
+// nomes dos dois locais (configuráveis no Config). Padrão: Operação (frente/bar) e Estoque (retaguarda).
+function locOper(){ return (DB.locais&&DB.locais[0])||"Operação"; }
+function locEstq(){ return (DB.locais&&DB.locais[1])||"Estoque"; }
 function ehModoG3(){ return !!(contagemFunc && contagemFunc.endsWith("_G3")); }
 // data curta pt-BR p/ nome de arquivo: 26nov2026
 function dataArquivo(d){ d=d?new Date(d):new Date(); const m=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"]; return String(d.getDate()).padStart(2,"0")+m[d.getMonth()]+d.getFullYear(); }
@@ -616,6 +631,7 @@ function migrar(d){
   if(!d.ocultosReq){ d.ocultosReq={}; mudou=true; }               // itens ocultados na Requisição Cozinha
   if(!("marcoZero" in d)){ d.marcoZero=null; mudou=true; }        // contagem oficial de referência (marco zero)
   if(!d.deParaNF){ d.deParaNF={}; mudou=true; }                    // memória de parametrização NF→cadastro (CNPJ+código / nome)
+  if(!d.migrouLocais){ if(!Array.isArray(d.locais)||!d.locais.length||(d.locais[0]==="G3"&&d.locais[1]==="G4")){ d.locais=["Operação","Estoque"]; } d.migrouLocais=true; mudou=true; }   // G3/G4 → nomes genéricos configuráveis
   if(!d.semeadoDamascoAveia){ semearDamascoAveia(d); d.semeadoDamascoAveia=true; mudou=true; }   // cadastra DAMASCO e AVEIA em SECOS (grupo temperos)
   const fixNome=(n)=> (typeof n==="string" && /\s-\s*Um\s*$/.test(n)) ? n.replace(/\s-\s*Um\s*$/," - Un") : n;
   (d.produtos||[]).forEach(p=>{ const novo=fixNome(p.nome); if(novo!==p.nome){ p.nome=novo; mudou=true; } });
@@ -773,9 +789,15 @@ function renderMenu(){
     const badge=(f.id==="compras"&&nComprar>0)?`<span class="ml-1 bg-rose-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full align-middle">${nComprar}</span>`:"";
     return `<button onclick="abrirFuncao('${f.id}')" class="bg-white rounded-2xl shadow-sm p-4 text-left active:bg-indigo-50 border ${piscar?'piscar-vermelho':'border-slate-100'}">
       <div class="text-2xl">${f.ic}${piscar?' <span class="text-rose-600 text-base align-middle">⚠️</span>':''}${badge}</div>
-      <div class="font-semibold text-sm text-slate-700 mt-1 leading-tight">${f.rotulo}</div>
+      <div class="font-semibold text-sm text-slate-700 mt-1 leading-tight">${rotuloFunc(f)}</div>
       ${piscar?'<div class="text-[10px] text-rose-600 font-semibold mt-1">⚠ saldo negativo — lance as NFs</div>':(f.prot?'<div class="text-[10px] text-slate-400 mt-1">🔒 restrito</div>':'')}
     </button>`;}).join("");
+}
+// rótulo de exibição da função (abas de Bebidas usam os nomes configuráveis dos locais)
+function rotuloFunc(f){
+  if(f.id==="cont_beb") return "Contagem Bebidas_"+locEstq();
+  if(f.id==="cont_beb_g3") return "Contagem Bebidas_"+locOper();
+  return f.rotulo;
 }
 function abrirFuncao(id){
   const f=FUNCOES.find(x=>x.id===id); if(!f)return;
@@ -783,9 +805,9 @@ function abrirFuncao(id){
   contEditId=null; cvEditId=null;   // abrir pelo menu = contexto novo (não é edição de registro)
   contagemFunc=f.cont||null;
   reqBarTipo=f.reqtipo||null;
-  document.getElementById("hdrSub").textContent=f.rotulo;
+  document.getElementById("hdrSub").textContent=rotuloFunc(f);
   if(f.view==="stub"){
-    document.getElementById("stubTitulo").textContent=f.rotulo;
+    document.getElementById("stubTitulo").textContent=rotuloFunc(f);
     document.getElementById("stubTexto").textContent="Esta função entra no próximo bloco (Requisições Bar/Vinhos e Importar XML/Excel/PDF).";
   }
   mostrarAba(f.view);
@@ -823,49 +845,63 @@ function setMarcoZero(data,ts,origem,refId){
 }
 
 /* ---------- REQUISIÇÃO ---------- */
-function renderReq(){
-  const cont=document.getElementById("listaReq"); cont.innerHTML="";
-  if(!DB.produtos.length){
-    cont.innerHTML=`<p class="text-center text-slate-400 p-8 text-sm">Nenhum produto cadastrado.<br>Vá em <b>⚙️ Cadastro</b> para adicionar, ou use <b>Carregar exemplo</b>.</p>`;return;
-  }
+// ordem canônica da Requisição Cozinha (mesma da tela): usada p/ renderizar E p/ salvar, garantindo ordem igual na Recebidas
+function secoesReqOrdenadas(filtro){
   const oc=DB.ocultosReq||{};
-  const g=agrupado(document.getElementById("buscaReq").value,true);   // Requisição respeita "Enviar para:" (multi-categoria)
-  let houve=false;
+  const g=agrupado(filtro||"",true);
+  const out=[];
   for(const [cid,prods] of Object.entries(g)){
     const catnome=catNome(Number(cid));
-    if(!ehCozinha(catnome)) continue;   // Requisição Cozinha: só SECOS / LIMPEZA / EMBALAGENS (DESCARTÁVEIS)
+    if(!ehCozinha(catnome)) continue;
     const alfa=(a,b)=>a.nome.localeCompare(b.nome,"pt");
-    let visiveis=prods.filter(p=>!oc[p.id]).sort(alfa);  // ordem alfabética
-    if(catnome.toLowerCase().startsWith("secos")){   // SECOS: JAPONESES, depois MERCEARIA, e TEMPEROS (vermelho) no fim — cada bloco alfabético
+    let visiveis=prods.filter(p=>!oc[p.id]).sort(alfa);
+    if(catnome.toLowerCase().startsWith("secos")){
       const jap=visiveis.filter(p=>JAPONESES.has(p.nome)).sort(alfa);
       const temp=visiveis.filter(p=>TEMPEROS.has(p.nome)).sort(alfa);
       const merc=visiveis.filter(p=>!JAPONESES.has(p.nome)&&!TEMPEROS.has(p.nome)).sort(alfa);
-      // ajustes manuais de ordem pedidos (fora da regra alfabética automática)
       [["OLEO DE ALGODÃO","ÓLEO COMPOSTO_CAIXA 12UN"],["SAL_FARDO 10UN","SAL SACHET"]].forEach(([a,b])=>{
         const ia=merc.findIndex(p=>p.nome===a), ib=merc.findIndex(p=>p.nome===b);
         if(ia>-1&&ib>-1&&ia>ib){ const [it]=merc.splice(ia,1); merc.splice(merc.findIndex(p=>p.nome===b),0,it); }
       });
       visiveis=jap.concat(merc).concat(temp);
     }
-    if(!visiveis.length) continue;
+    if(visiveis.length) out.push({cid:Number(cid),catnome,prods:visiveis});
+  }
+  return out;
+}
+function rrCel(pid){ return (DB.rascunhoReq&&DB.rascunhoReq[pid])||{}; }
+function guardarRascunhoReq(pid){
+  DB.rascunhoReq=DB.rascunhoReq||{};
+  const g=(c)=>{const el=document.querySelector(`#listaReq input[data-pid="${pid}"][data-c="${c}"]`);return el?el.value:"";};
+  DB.rascunhoReq[pid]={est:g("est"),m:g("m"),t:g("t")}; salvar();
+}
+function renderReq(){
+  const cont=document.getElementById("listaReq"); cont.innerHTML="";
+  if(!DB.produtos.length){
+    cont.innerHTML=`<p class="text-center text-slate-400 p-8 text-sm">Nenhum produto cadastrado.<br>Vá em <b>⚙️ Cadastro</b> para adicionar, ou use <b>Carregar exemplo</b>.</p>`;return;
+  }
+  const oc=DB.ocultosReq||{};
+  const secs=secoesReqOrdenadas(document.getElementById("buscaReq").value);
+  let houve=false;
+  secs.forEach(sec=>{
     houve=true;
     const bloco=document.createElement("section"); bloco.className="mb-4";
-    bloco.innerHTML=`<div class="sticky0 bg-slate-800 text-white px-4 py-2 text-sm font-bold">${catnome}</div>
+    bloco.innerHTML=`<div class="sticky0 bg-slate-800 text-white px-4 py-2 text-sm font-bold">${sec.catnome}</div>
       <div class="flex px-4 py-1 text-[11px] font-semibold text-slate-400 bg-slate-50">
         <span class="flex-1">Item</span><span class="w-14 text-center">Est.</span><span class="w-14 text-center">M</span><span class="w-14 text-center">T</span><span class="w-6"></span></div>`;
-    visiveis.forEach(p=>{
-      const temp=TEMPEROS.has(p.nome);
+    sec.prods.forEach(p=>{
+      const temp=TEMPEROS.has(p.nome), rr=rrCel(p.id);
       const l=document.createElement("div");
       l.className="flex items-center px-3 py-2 border-b border-slate-100 bg-white";
       l.innerHTML=`<span class="flex-1 text-sm pr-2 ${temp?'text-rose-600 font-semibold':''}">${p.nome}</span>
-        <input data-pid="${p.id}" data-c="est" type="number" inputmode="decimal" class="w-14 mx-0.5 border border-slate-200 rounded-md py-1 text-center bg-slate-50" />
-        <input data-pid="${p.id}" data-c="m" type="number" inputmode="decimal" class="w-14 mx-0.5 border border-slate-200 rounded-md py-1 text-center" />
-        <input data-pid="${p.id}" data-c="t" type="number" inputmode="decimal" class="w-14 mx-0.5 border border-slate-200 rounded-md py-1 text-center" />
+        <input data-pid="${p.id}" data-c="est" value="${rr.est||''}" oninput="guardarRascunhoReq(${p.id})" type="number" inputmode="decimal" class="w-14 mx-0.5 border border-slate-200 rounded-md py-1 text-center bg-slate-50" />
+        <input data-pid="${p.id}" data-c="m" value="${rr.m||''}" oninput="guardarRascunhoReq(${p.id})" type="number" inputmode="decimal" class="w-14 mx-0.5 border border-slate-200 rounded-md py-1 text-center" />
+        <input data-pid="${p.id}" data-c="t" value="${rr.t||''}" oninput="guardarRascunhoReq(${p.id})" type="number" inputmode="decimal" class="w-14 mx-0.5 border border-slate-200 rounded-md py-1 text-center" />
         <button onclick="ocultarReq(${p.id})" title="Ocultar item" class="text-slate-300 hover:text-rose-500 w-6 shrink-0">${iconeOcultar()}</button>`;
       bloco.appendChild(l);
     });
     cont.appendChild(bloco);
-  }
+  });
   const ocIds=Object.keys(oc).filter(k=>oc[k]);
   if(ocIds.length){
     const barra=document.createElement("div"); barra.className="mb-3";
@@ -885,22 +921,35 @@ function ocultarReq(id){ DB.ocultosReq=DB.ocultosReq||{}; DB.ocultosReq[id]=true
 function reexibirReq(id){ if(DB.ocultosReq)delete DB.ocultosReq[id]; salvar(); renderReq(); toast("Item re-exibido.","bg-emerald-600"); }
 function toggleOcultosReq(){ mostrarOcultosReq=!mostrarOcultosReq; renderReq(); }
 function coletarReq(){
-  const map={};
-  document.querySelectorAll("#listaReq input").forEach(inp=>{
-    const pid=Number(inp.dataset.pid),c=inp.dataset.c,v=inp.value.trim();
-    if(v==="")return;
-    map[pid]=map[pid]||{pid,est:0,m:0,t:0}; map[pid][c]=numv(v);
-  });
-  return Object.values(map).filter(d=>d.est||d.m||d.t);
+  // coleta na ORDEM DA TELA (não por pid) e a partir do rascunho (inclui itens escondidos pelo filtro)
+  const rr=DB.rascunhoReq||{}; const itens=[];
+  secoesReqOrdenadas("").forEach(sec=>sec.prods.forEach(p=>{
+    const v=rr[p.id]; if(!v)return;
+    const est=numv(v.est), m=numv(v.m), t=numv(v.t);
+    if(!(est||m||t))return;
+    itens.push({pid:p.id,est,m,t});
+  }));
+  return itens;
 }
 function salvarReq(){
   const itens=coletarReq();
   if(!itens.length){toast("Preencha ao menos um item.","bg-amber-600");return;}
-  DB.requisicoes.unshift({id:uid(),tipo:"cozinha",titulo:"Requisição Cozinha",data:document.getElementById("data").value,
-    respM:document.getElementById("respManha").value,respT:document.getElementById("respTarde").value,
-    status:"aberta",ts:new Date().toISOString(),rotulos:{s1:"M",s2:"T"},itens}); salvar();
-  document.querySelectorAll("#listaReq input").forEach(i=>i.value="");
+  const data=document.getElementById("data").value, respM=document.getElementById("respManha").value, respT=document.getElementById("respTarde").value;
+  // se já salvou esta requisição (e ainda está aberta em Recebidas), ATUALIZA a mesma em vez de criar outra
+  const exist=DB.ultimaReqId&&DB.requisicoes.find(r=>r.id===DB.ultimaReqId&&r.status==="aberta");
+  if(exist){ exist.itens=itens; exist.data=data; exist.respM=respM; exist.respT=respT; exist.ts=new Date().toISOString(); salvar();
+    logAtividade("requisição","Requisição Cozinha atualizada — "+plItens(itens.length));
+    toast("✅ Requisição atualizada em 📥 Recebidas.","bg-emerald-600"); return; }
+  const id=uid();
+  DB.requisicoes.unshift({id,tipo:"cozinha",titulo:"Requisição Cozinha",data,respM,respT,
+    status:"aberta",ts:new Date().toISOString(),rotulos:{s1:"M",s2:"T"},itens});
+  DB.ultimaReqId=id; salvar();   // mantém o preenchido na tela; "🧹 Nova" é que limpa
   logAtividade("requisição","Requisição Cozinha salva — "+plItens(itens.length)+": "+resumoNomes(itens.map(it=>(DB.produtos.find(p=>p.id===it.pid)||{}).nome)));toast("✅ Requisição salva! Veja em 📥 Recebidas.","bg-emerald-600");
+}
+function novaRequisicao(){
+  perguntarSimNao("Começar uma nova Requisição Cozinha?","Isso limpa a tela. A requisição já salva continua em 📥 Recebidas.",function(){
+    DB.rascunhoReq={}; DB.ultimaReqId=null; salvar(); renderReq(); toast("Pronto para uma nova requisição.","bg-slate-700");
+  });
 }
 
 /* ---------- RECEBIDAS ---------- */
@@ -976,32 +1025,31 @@ function exportarReq(id){ logAtividade("exportação","Requisição exportada (a
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;a.click();
   toast("Arquivo da requisição gerado.","bg-emerald-600");
 }
+function aplicarReqPayload(d){
+  if(d.tipo!=="supri-requisicao"||!Array.isArray(d.itens))throw 0;
+  const reqtipo=d.reqtipo||"cozinha";
+  const porNome={}; DB.produtos.forEach(p=>{porNome[p.nome.toLowerCase()]=p;});
+  const catAuto=reqtipo==="vinhos"?"VINHOS":(reqtipo==="bebidas"?"BEBIDAS":null);
+  const itens=[],naoEncontrados=[];
+  d.itens.forEach(it=>{
+    let p=porNome[(it.produto||"").toLowerCase()];
+    if(!p && catAuto){ p=garantirProduto(it.produto,catAuto,"UN"); porNome[p.nome.toLowerCase()]=p; }
+    if(p)itens.push({pid:p.id,est:numv(it.est),m:numv(it.m),t:numv(it.t),obs:it.obs,ue:it.ue});
+    else naoEncontrados.push(it.produto);
+  });
+  if(!itens.length){toast("Nenhum item do arquivo bate com o seu estoque.","bg-rose-600");return null;}
+  const req={id:uid(),tipo:reqtipo,titulo:d.titulo||"Requisição Cozinha",rotulos:d.rotulos||{s1:"M",s2:"T"},
+    data:d.data||new Date().toISOString().slice(0,10),respM:d.respM||"",respT:d.respT||"",ts:d.ts||new Date().toISOString(),
+    status:"aberta",itens,importada:true,naoEncontrados};
+  DB.requisicoes.unshift(req);salvar();
+  logAtividade("importação","Requisição importada");mostrarAba("receb");abrirReq(req.id);
+  toast("Requisição importada"+(naoEncontrados.length?` (${naoEncontrados.length} não encontrado(s))`:"")+". Confira e dê baixa.","bg-emerald-600");
+  return req;
+}
 function importarReqArquivo(ev){
   const f=ev.target.files[0]; if(!f)return;
   const r=new FileReader();
-  r.onload=()=>{
-    try{
-      const d=JSON.parse(r.result);
-      if(d.tipo!=="supri-requisicao"||!Array.isArray(d.itens))throw 0;
-      const reqtipo=d.reqtipo||"cozinha";
-      const porNome={}; DB.produtos.forEach(p=>{porNome[p.nome.toLowerCase()]=p;});
-      const catAuto=reqtipo==="vinhos"?"VINHOS":(reqtipo==="bebidas"?"BEBIDAS":null);
-      const itens=[],naoEncontrados=[];
-      d.itens.forEach(it=>{
-        let p=porNome[(it.produto||"").toLowerCase()];
-        if(!p && catAuto){ p=garantirProduto(it.produto,catAuto,"UN"); porNome[p.nome.toLowerCase()]=p; }
-        if(p)itens.push({pid:p.id,est:numv(it.est),m:numv(it.m),t:numv(it.t),obs:it.obs});
-        else naoEncontrados.push(it.produto);
-      });
-      if(!itens.length){toast("Nenhum item do arquivo bate com o seu estoque.","bg-rose-600");return;}
-      const req={id:uid(),tipo:reqtipo,titulo:d.titulo||"Requisição Cozinha",rotulos:d.rotulos||{s1:"M",s2:"T"},
-        data:d.data||new Date().toISOString().slice(0,10),respM:d.respM||"",respT:d.respT||"",ts:d.ts||new Date().toISOString(),
-        status:"aberta",itens,importada:true,naoEncontrados};
-      DB.requisicoes.unshift(req);salvar();
-      logAtividade("importação","Requisição importada (arquivo)");mostrarAba("receb");abrirReq(req.id);
-      toast("Requisição importada"+(naoEncontrados.length?` (${naoEncontrados.length} não encontrado(s))`:"")+". Confira e dê baixa.","bg-emerald-600");
-    }catch(e){toast("Arquivo inválido de requisição.","bg-rose-600");}
-  };
+  r.onload=()=>{ try{ aplicarReqPayload(JSON.parse(r.result)); }catch(e){toast("Arquivo inválido de requisição.","bg-rose-600");} };
   r.readAsText(f); ev.target.value="";
 }
 
@@ -1197,6 +1245,7 @@ function renderCadastro(){
   const es=document.getElementById("empSelect");
   if(es) es.innerHTML=empresas().map(e=>`<option value="${e.id}"${e.id===empresaAtivaId()?' selected':''}>${e.nome}</option>`).join("");
   document.getElementById("nomeEmpresa").value=empresaAtivaNome()||DB.nomeEmpresa||"";
+  if(document.getElementById("cfgLocOper")){ document.getElementById("cfgLocOper").value=locOper(); document.getElementById("cfgLocEstq").value=locEstq(); }
   // categorias
   document.getElementById("listaCats").innerHTML = DB.categorias.length
     ? DB.categorias.map(c=>`<div class="flex items-center gap-2 text-sm">
@@ -1225,6 +1274,11 @@ function salvarNome(){
   DB.nomeEmpresa=n;
   const lista=empresas(); const e=lista.find(x=>x.id===empresaAtivaId()); if(e){ e.nome=n; salvarEmpresas(lista); }
   salvar(); aplicarNome(); renderCadastro(); toast("Nome salvo.","bg-emerald-600");
+}
+function salvarLocais(){
+  const o=(document.getElementById("cfgLocOper").value||"").trim()||"Operação";
+  const e=(document.getElementById("cfgLocEstq").value||"").trim()||"Estoque";
+  DB.locais=[o,e]; salvar(); renderCadastro(); toast("Nomes dos locais salvos.","bg-emerald-600");
 }
 function addCategoria(){const n=document.getElementById("novaCat").value.trim();if(!n)return;
   if(DB.categorias.some(c=>c.nome.toLowerCase()===n.toLowerCase())){toast("Categoria já existe.","bg-amber-600");return;}
@@ -1435,7 +1489,7 @@ function renderContagem(){
   div.innerHTML=`<div class="flex gap-2 mb-2">${botoes}</div>
     <div class="flex items-center justify-between mb-2">
       <button onclick="limparContagem()" class="bg-rose-100 text-rose-700 font-semibold px-3 py-1.5 rounded-lg text-xs">🧹 Nova contagem</button>
-      ${g3?'<span class="text-[11px] text-slate-500 font-semibold">G3 · só conferência</span>':''}
+      ${g3?`<span class="text-[11px] text-slate-500 font-semibold">${locOper()} · só conferência</span>`:''}
       ${contEditId?'<span class="text-[11px] text-indigo-600 font-semibold">✏️ editando registro salvo</span>':(nPre?`<span class="text-[11px] text-emerald-600">✓ salva automaticamente (${nPre} ${nPre===1?'item':'itens'})</span>`:'')}</div>
     <div class="bg-white rounded-xl shadow-sm overflow-auto"><table class="w-full text-sm">
     <thead class="text-left text-slate-400 text-xs border-b">${cabecalho}</thead>
@@ -1529,7 +1583,7 @@ function imprimirContagemSalva(id){
   let corpo;
   if(rec.tipo==="CONTAGEM VINHOS"){
     corpo=`<div class="cab"><b>${rec.tipo}</b> · Data: ${rec.data||'—'} · Resp.: ${rec.resp||'—'}</div>
-    <table><thead><tr><th>Vinho</th><th class="n">G3</th><th class="n">G4</th><th class="n">Total</th></tr></thead>
+    <table><thead><tr><th>Vinho</th><th class="n">${locOper()}</th><th class="n">${locEstq()}</th><th class="n">Total</th></tr></thead>
     <tbody>${rec.itens.map(i=>`<tr><td>${i.nome}</td><td class="n">${fmt(i.g3)}</td><td class="n">${fmt(i.g4)}</td><td class="n"><b>${fmt(i.total)}</b></td></tr>`).join("")}</tbody></table>`;
   }else{
     corpo=`<div class="cab"><b>${rec.tipo}</b> · Data: ${rec.data||'—'} · Resp.: ${rec.resp||'—'}</div>
@@ -1761,7 +1815,8 @@ function renderContVinhos(){
   DB.rascunhoVinhos=DB.rascunhoVinhos||{cel:{}}; DB.rascunhoVinhos.cel=DB.rascunhoVinhos.cel||{};
   if(!document.getElementById("cvData").value) document.getElementById("cvData").value=DB.rascunhoVinhos.data||new Date().toISOString().slice(0,10);
   if(!document.getElementById("cvResp").value && DB.rascunhoVinhos.resp) document.getElementById("cvResp").value=DB.rascunhoVinhos.resp;
-  document.getElementById("cvLiberarG4").textContent=g4Unlocked?"🔓 G4 liberado":"🔒 Liberar G4 (admin)";
+  document.getElementById("cvLiberarG4").textContent=g4Unlocked?("🔓 "+locEstq()+" liberado"):("🔒 Liberar "+locEstq()+" (admin)");
+  { const aj=document.getElementById("cvAjuda"); if(aj) aj.innerHTML=`O BAR preenche só o <b>${locOper()}</b>. O <b>${locEstq()}</b> é liberado pelo admin. <b>Total = ${locOper()} + ${locEstq()}</b> (atualiza sozinho).`; }
   const termo=(document.getElementById("cvBusca").value||"").toLowerCase();
   const itens=itensVinho(); const porSec={};
   itens.forEach(i=>{(porSec[i.secao]=porSec[i.secao]||[]).push(i);});
@@ -1770,7 +1825,7 @@ function renderContVinhos(){
   let html=`<div class="flex gap-2 mb-2"><button onclick="salvarContVinhos()" class="flex-1 bg-emerald-600 text-white font-bold py-2 rounded-lg">💾 Salvar</button>
     <button onclick="imprimirContVinhos()" class="bg-slate-700 text-white font-semibold px-3 rounded-lg text-sm">🖨️</button></div>
     <div class="flex gap-2 mb-2 flex-wrap">
-      <button onclick="exportarContVinhos()" class="bg-indigo-600 text-white font-semibold px-3 py-1.5 rounded-lg text-xs">📤 Enviar p/ BAR (G3)</button>
+      <button onclick="exportarContVinhos()" class="bg-indigo-600 text-white font-semibold px-3 py-1.5 rounded-lg text-xs">📤 Enviar p/ BAR (${locOper()})</button>
       <label class="bg-slate-700 text-white font-semibold px-3 py-1.5 rounded-lg text-xs cursor-pointer">📥 Receber contagem<input type="file" accept="application/json" class="hidden" onchange="importarContVinhos(event)" /></label>
       <button onclick="limparContVinhos()" class="bg-rose-100 text-rose-700 font-semibold px-3 py-1.5 rounded-lg text-xs">🧹 Nova contagem</button>
     </div>
@@ -1779,7 +1834,7 @@ function renderContVinhos(){
   for(const [sec,arr] of Object.entries(porSec)){
     html+=`<div class="mb-3"><h3 class="bg-slate-800 text-white px-3 py-1.5 rounded-t-lg text-xs font-bold">${sec}</h3>
       <table class="w-full bg-white text-sm rounded-b-lg shadow-sm overflow-hidden">
-      <thead class="text-left text-slate-400 text-[11px] border-b"><tr><th class="py-1 px-2">Vinho</th><th class="text-center w-10">G3</th><th class="text-center w-10">G4</th><th class="text-center w-10">Total</th><th class="w-6"></th></tr></thead>
+      <thead class="text-left text-slate-400 text-[11px] border-b"><tr><th class="py-1 px-2">Vinho</th><th class="text-center w-10">${locOper()}</th><th class="text-center w-10">${locEstq()}</th><th class="text-center w-10">Total</th><th class="w-6"></th></tr></thead>
       <tbody>${arr.map(i=>{const gi=itens.indexOf(i);const esc=termo&&!i.nome.toLowerCase().includes(termo);const rv=rvCel(i.nome);const vg3=(rv.g3!=null?rv.g3:""),vg4=(rv.g4!=null?rv.g4:"");const tot=numv(vg3)+numv(vg4);
         return `<tr class="border-b border-slate-50 ${esc?'hidden':''}"><td class="py-1 px-2 text-xs">${i.nome}</td>
         <td class="text-center"><input data-vi="${gi}" data-nome="${encodeURIComponent(i.nome)}" data-k="g3" value="${vg3}" type="number" inputmode="decimal" class="w-10 border border-slate-200 rounded px-1 text-center" oninput="calcTotalVinho(${gi})" /></td>
@@ -1804,7 +1859,7 @@ function calcTotalVinho(gi){
   clearTimeout(_rvTimer); _rvTimer=setTimeout(()=>{ try{localStorage.setItem(LS,JSON.stringify(DB));}catch(e){} },500);
 }
 function limparContVinhos(){
-  perguntarSimNao("Começar uma nova contagem de vinhos?","Isso apaga os valores de G3/G4 que estão na tela agora (o histórico já salvo não é afetado).",
+  perguntarSimNao("Começar uma nova contagem de vinhos?",`Isso apaga os valores de ${locOper()}/${locEstq()} que estão na tela agora (o histórico já salvo não é afetado).`,
     function(){ DB.rascunhoVinhos={cel:{}}; cvEditId=null; salvar(); document.getElementById("cvResp").value=""; renderContVinhos(); toast("Pronto para uma nova contagem.","bg-slate-700"); });
 }
 function exportarContVinhos(){
@@ -1836,13 +1891,13 @@ function importarContVinhos(ev){
     DB.rascunhoVinhos.data=d.data||DB.rascunhoVinhos.data;
     salvar(); renderContVinhos();
     logAtividade("contagem","Contagem de vinhos recebida e mesclada ("+n+" itens)");
-    toast("Contagem recebida e somada (G3 + G4).","bg-emerald-600");
+    toast(`Contagem recebida e somada (${locOper()} + ${locEstq()}).`,"bg-emerald-600");
   }catch(e){toast("Arquivo de contagem inválido.","bg-rose-600");}};
   r.readAsText(f);
 }
 function liberarG4(){
   if(g4Unlocked){toast("G4 já liberado.","bg-slate-700");return;}
-  if(pedirSenha()){g4Unlocked=true;renderContVinhos();toast("G4 liberado para edição.","bg-emerald-600");}
+  if(pedirSenha()){g4Unlocked=true;renderContVinhos();toast(locEstq()+" liberado para edição.","bg-emerald-600");}
 }
 function salvarContVinhos(){
   const itens=itensVinho(); const out=[];
@@ -1876,22 +1931,36 @@ function _commitVinhos(out){
     function(){ toast("Contagem salva só no histórico.","bg-slate-700"); });
 }
 function imprimirContagem(){
-  const itens=coletarContagem();
-  if(!itens.length){toast("Preencha a contagem antes de imprimir.","bg-amber-600");return;}
-  const corpo=`<div class="cab"><b>${"CONTAGEM "+contagemFunc}</b> · Data: ${document.getElementById("contData").value||"—"} · Resp.: ${document.getElementById("contResp").value||"—"}</div>
-    <table><thead><tr><th>Item</th><th class="n">Un</th><th class="n">Ideal</th><th class="n">Cont.</th><th class="n">Pedido</th></tr></thead>
-    <tbody>${itens.map(i=>`<tr><td>${i.nome}</td><td class="n">${i.unidade||''}</td><td class="n">${i.ideal||''}</td><td class="n">${fmt(i.contado)}</td><td class="n${numv(i.pedido)>0?' ped':''}">${fmt(i.pedido)}</td></tr>`).join("")}</tbody></table>`;
-  abrirImpressao("Contagem "+contagemFunc,corpo);
+  // imprime a LISTA INTEIRA (como a tela), em branco onde não há valor — serve de folha pra preencher à mão
+  const itens=itensCont();
+  if(!itens.length){toast("Nenhum item nesta contagem.","bg-amber-600");return;}
+  const g3=ehModoG3();
+  const f=FUNCOES.find(x=>x.cont===contagemFunc); const titulo=f?rotuloFunc(f):("Contagem "+contagemFunc);
+  const head=g3?`<thead><tr><th>Item</th><th class="n">Un</th><th class="n">Cont.</th></tr></thead>`
+    :`<thead><tr><th>Item</th><th class="n">Un</th><th class="n">Ideal</th><th class="n">Cont.</th><th class="n">Pedido</th></tr></thead>`;
+  const vazio=!Object.values((DB.rascunhoCont&&DB.rascunhoCont[contagemFunc])||{}).some(v=>numv(v.cont)||numv(v.ped));
+  const rows=itens.map(i=>{const c=rcCel(i.nome); const ideal=i.parTxt||(i.idealNum!=null?i.idealNum:"")||"";
+    if(g3) return `<tr><td>${i.nome}</td><td class="n">${i.unidade||''}</td><td class="n b">${c.cont?fmt(numv(c.cont)):'&nbsp;'}</td></tr>`;
+    return `<tr><td>${i.nome}</td><td class="n">${i.unidade||''}</td><td class="n">${ideal}</td><td class="n b">${c.cont?fmt(numv(c.cont)):'&nbsp;'}</td><td class="n b">${c.ped?fmt(numv(c.ped)):'&nbsp;'}</td></tr>`;}).join("");
+  const cab=vazio?`<div class="cab"><b>${titulo}</b> · Data: ____/____/____ &nbsp; Resp.: __________</div>`:`<div class="cab"><b>${titulo}</b> · Data: ${document.getElementById("contData").value||"—"} · Resp.: ${document.getElementById("contResp").value||"—"}</div>`;
+  const corpo=`${cab}<table>${head}<tbody>${rows}</tbody></table>`;
+  const itensPay=[]; itens.forEach(i=>{const c=rcCel(i.nome); if(numv(c.cont)||numv(c.ped)) itensPay.push({produto:i.nome,cont:c.cont,ped:c.ped,ue:c.ue});});
+  const dados=vazio?null:{tipo:"supri-contagem",func:contagemFunc,titulo,data:document.getElementById("contData").value,resp:document.getElementById("contResp").value,itens:itensPay};
+  abrirImpressao(titulo,corpo,{vazio,dados});
 }
 function imprimirContVinhos(){
-  const itens=itensVinho(); const linhas=[];
-  itens.forEach((i,gi)=>{const g3=numv((document.querySelector(`#cvLista input[data-vi="${gi}"][data-k="g3"]`)||{}).value);
-    const g4e=document.querySelector(`#cvLista input[data-vi="${gi}"][data-k="g4"]`);const g4=numv(g4e?g4e.value:0);
-    if(g3||g4)linhas.push(`<tr><td>${i.nome}</td><td class="n">${fmt(g3)}</td><td class="n">${fmt(g4)}</td><td class="n"><b>${fmt(g3+g4)}</b></td></tr>`);});
-  if(!linhas.length){toast("Preencha a contagem antes de imprimir.","bg-amber-600");return;}
-  const corpo=`<div class="cab"><b>CONTAGEM VINHOS</b> · Data: ${document.getElementById("cvData").value||"—"} · Resp.: ${document.getElementById("cvResp").value||"—"}</div>
-    <table><thead><tr><th>Vinho</th><th class="n">G3</th><th class="n">G4</th><th class="n">Total</th></tr></thead><tbody>${linhas.join("")}</tbody></table>`;
-  abrirImpressao("Contagem Vinhos",corpo);
+  // lista inteira de vinhos (como a tela), em branco onde não há valor
+  const itens=itensVinho();
+  if(!itens.length){toast("Nenhum vinho para imprimir.","bg-amber-600");return;}
+  const vazio=!Object.values((DB.rascunhoVinhos&&DB.rascunhoVinhos.cel)||{}).some(v=>numv(v.g3)||numv(v.g4));
+  const rows=itens.map(i=>{const c=rvCel(i.nome); const tot=numv(c.g3)+numv(c.g4);
+    return `<tr><td>${i.nome}</td><td class="n b">${c.g3?fmt(numv(c.g3)):'&nbsp;'}</td><td class="n b">${c.g4?fmt(numv(c.g4)):'&nbsp;'}</td><td class="n">${tot?fmt(tot):'&nbsp;'}</td></tr>`;}).join("");
+  const cab=vazio?`<div class="cab"><b>CONTAGEM VINHOS</b> · Data: ____/____/____ &nbsp; Resp.: __________</div>`:`<div class="cab"><b>CONTAGEM VINHOS</b> · Data: ${document.getElementById("cvData").value||"—"} · Resp.: ${document.getElementById("cvResp").value||"—"}</div>`;
+  const corpo=`${cab}<table><thead><tr><th>Vinho</th><th class="n">${locOper()}</th><th class="n">${locEstq()}</th><th class="n">Total</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const cel=(DB.rascunhoVinhos&&DB.rascunhoVinhos.cel)||{}; const celPay={};
+  Object.entries(cel).forEach(([n,v])=>{ if((v.g3!==""&&v.g3!=null)||(v.g4!==""&&v.g4!=null)) celPay[n]={g3:v.g3,g4:v.g4}; });
+  const dados=vazio?null:{tipo:"supri-contagem-vinhos",data:document.getElementById("cvData").value,resp:document.getElementById("cvResp").value,cel:celPay};
+  abrirImpressao("Contagem Vinhos",corpo,{vazio,dados});
 }
 
 /* ---------- ENTRADAS: unidade do cadastro + conversão por fator ---------- */
@@ -1994,10 +2063,12 @@ function catsReqBar(){
 function renderReqBar(){
   const ehVinho=reqBarTipo==="VINHOS"; const cats=catsReqBar();
   if(!document.getElementById("rbData").value) document.getElementById("rbData").value=new Date().toISOString().slice(0,10);
+  { const aj=document.getElementById("rbAjuda"); if(aj) aj.innerHTML=`Preencha <b>Dia</b> e <b>Noite</b>. A baixa (Dia+Noite) acontece no <b>${locEstq()}</b> ao dar baixa em Recebidas.`; }
   const termo=(document.getElementById("rbBusca").value||"").toLowerCase();
   let gi=0;
   let html=`<div class="flex gap-2 mb-2">
     <button onclick="imprimirReqBar()" class="shrink-0 bg-slate-700 text-white font-bold px-4 py-2 rounded-lg">🖨️</button>
+    <button onclick="novaReqBar()" class="shrink-0 bg-rose-100 text-rose-700 font-bold px-3 py-2 rounded-lg">🧹 Nova</button>
     <button onclick="salvarReqBar()" class="flex-1 bg-emerald-600 text-white font-bold py-2 rounded-lg">✅ Salvar requisição</button></div>`;
   if(ehVinho){const nOc=vinhosFlat(false).filter(i=>i.oculto).length;
     html+=`<button onclick="toggleOcultosVinho()" class="text-xs text-slate-500 mb-2">${mostrarOcultos?'▲ esconder ocultos':'▼ mostrar ocultos ('+nOc+')'}</button>`;}
@@ -2006,13 +2077,13 @@ function renderReqBar(){
       <div class="flex px-2 py-1 text-[11px] font-semibold text-slate-400 bg-slate-50"><span class="flex-1">Item</span><span class="w-12 text-center">Dia</span><span class="w-12 text-center">Noite</span><span class="w-14 text-center">Obs</span>${ehVinho?'<span class="w-6"></span>':''}</div>`;
     sec.itens.forEach(nome=>{
       const esc=termo&&!nome.toLowerCase().includes(termo);
-      const fator=FATORES[nome]||1;
+      const fator=FATORES[nome]||1; const rb=rrbCel(nome);
       html+=`<div class="flex items-center px-2 py-1.5 border-b border-slate-100 bg-white ${esc?'hidden':''}">
         <span class="flex-1 text-xs pr-1">${nome}</span>
-        ${fator>1?`<select data-rb="${gi}" data-k="ue" title="Unidade" class="shrink-0 text-[10px] border border-slate-200 rounded py-1 mr-1"><option value="pack">Pack</option><option value="un">Un</option></select>`:''}
-        <input data-rb="${gi}" data-nome="${encodeURIComponent(nome)}" data-k="dia" type="number" inputmode="decimal" class="w-12 mx-0.5 border border-slate-200 rounded py-1 text-center" />
-        <input data-rb="${gi}" data-k="noite" type="number" inputmode="decimal" class="w-12 mx-0.5 border border-slate-200 rounded py-1 text-center" />
-        <input data-rb="${gi}" data-k="obs" type="text" class="w-14 mx-0.5 border border-slate-200 rounded py-1 px-1 text-xs" />
+        ${fator>1?`<select data-rb="${gi}" data-k="ue" title="Unidade" onchange="guardarRascunhoReqBar(${gi})" class="shrink-0 text-[10px] border border-slate-200 rounded py-1 mr-1"><option value="pack"${rb.ue!=='un'?' selected':''}>Pack</option><option value="un"${rb.ue==='un'?' selected':''}>Un</option></select>`:''}
+        <input data-rb="${gi}" data-nome="${encodeURIComponent(nome)}" data-k="dia" value="${rb.dia||''}" oninput="guardarRascunhoReqBar(${gi})" type="number" inputmode="decimal" class="w-12 mx-0.5 border border-slate-200 rounded py-1 text-center" />
+        <input data-rb="${gi}" data-k="noite" value="${rb.noite||''}" oninput="guardarRascunhoReqBar(${gi})" type="number" inputmode="decimal" class="w-12 mx-0.5 border border-slate-200 rounded py-1 text-center" />
+        <input data-rb="${gi}" data-k="obs" value="${(rb.obs||'').replace(/"/g,'&quot;')}" oninput="guardarRascunhoReqBar(${gi})" type="text" class="w-14 mx-0.5 border border-slate-200 rounded py-1 px-1 text-xs" />
         ${ehVinho?`<button onclick="ocultarVinho('${encodeURIComponent(nome)}')" title="Ocultar item" class="text-slate-400 hover:text-rose-500 w-6">${iconeOcultar()}</button>`:''}</div>`;
       gi++;
     });
@@ -2021,17 +2092,24 @@ function renderReqBar(){
   if(ehVinho)html+=blocoOcultos();
   document.getElementById("rbLista").innerHTML=html;
 }
+function rrbCel(nome){ return (DB.rascunhoReqBar&&DB.rascunhoReqBar[nome])||{}; }
+function guardarRascunhoReqBar(gi){
+  DB.rascunhoReqBar=DB.rascunhoReqBar||{};
+  const dia=document.querySelector(`#rbLista input[data-rb="${gi}"][data-k="dia"]`); if(!dia)return;
+  const nome=decodeURIComponent(dia.dataset.nome);
+  const noite=document.querySelector(`#rbLista input[data-rb="${gi}"][data-k="noite"]`);
+  const obs=document.querySelector(`#rbLista input[data-rb="${gi}"][data-k="obs"]`);
+  const ue=document.querySelector(`#rbLista select[data-rb="${gi}"][data-k="ue"]`);
+  DB.rascunhoReqBar[nome]={dia:dia.value,noite:noite?noite.value:"",obs:obs?obs.value:"",ue:ue?ue.value:undefined}; salvar();
+}
 function coletarReqBar(){
-  const out=[];
-  document.querySelectorAll('#rbLista input[data-k="dia"]').forEach(inp=>{
-    const gi=inp.dataset.rb, nome=decodeURIComponent(inp.dataset.nome);
-    const dia=numv(inp.value);
-    const noite=numv(document.querySelector(`#rbLista input[data-rb="${gi}"][data-k="noite"]`).value);
-    const obs=(document.querySelector(`#rbLista input[data-rb="${gi}"][data-k="obs"]`).value||"").trim();
-    const ueEl=document.querySelector(`#rbLista select[data-rb="${gi}"][data-k="ue"]`);
-    const ue=ueEl?ueEl.value:"pack";
-    if(dia||noite||obs) out.push({nome,dia,noite,obs,ue});
-  });
+  // ORDEM DA TELA (seções) + a partir do rascunho (inclui itens escondidos pelo filtro)
+  const rb=DB.rascunhoReqBar||{}; const out=[];
+  catsReqBar().forEach(sec=>sec.itens.forEach(nome=>{
+    const v=rb[nome]; if(!v)return;
+    const dia=numv(v.dia), noite=numv(v.noite), obs=(v.obs||"").trim();
+    if(dia||noite||obs) out.push({nome,dia,noite,obs,ue:v.ue||"pack"});
+  }));
   return out;
 }
 function salvarReqBar(){
@@ -2039,25 +2117,39 @@ function salvarReqBar(){
   if(!itens.length){toast("Preencha ao menos um item.","bg-amber-600");return;}
   const cat=reqBarTipo==="VINHOS"?"VINHOS":"BEBIDAS";
   const reqItens=itens.map(i=>{const p=garantirProduto(i.nome,cat,"UN");return {pid:p.id,m:i.dia,t:i.noite,obs:i.obs,ue:i.ue};});
-  DB.requisicoes.unshift({id:uid(),tipo:reqBarTipo.toLowerCase(),titulo:(reqBarTipo==="VINHOS"?"Requisição Vinhos":"Requisição Bebidas"),
+  const registro={tipo:reqBarTipo.toLowerCase(),titulo:(reqBarTipo==="VINHOS"?"Requisição Vinhos":"Requisição Bebidas"),
     data:document.getElementById("rbData").value,respM:document.getElementById("rbResp").value,respT:"",
-    status:"aberta",ts:new Date().toISOString(),rotulos:{s1:"Dia",s2:"Noite"},itens:reqItens});
-  salvar();
-  document.querySelectorAll("#rbLista input").forEach(i=>i.value="");
-  logAtividade("requisição",(reqBarTipo==="VINHOS"?"Requisição Vinhos":"Requisição Bebidas")+" salva — "+plItens(itens.length)+": "+resumoNomes(itens.map(i=>i.nome)));toast("Requisição salva! Veja em Recebidas ou use Enviar.","bg-emerald-600");
+    status:"aberta",ts:new Date().toISOString(),rotulos:{s1:"Dia",s2:"Noite"},itens:reqItens};
+  DB.ultimaReqBarId=DB.ultimaReqBarId||{};
+  const prev=DB.ultimaReqBarId[reqBarTipo]&&DB.requisicoes.find(r=>r.id===DB.ultimaReqBarId[reqBarTipo]&&r.status==="aberta");
+  if(prev){ Object.assign(prev,{itens:reqItens,data:registro.data,respM:registro.respM,ts:registro.ts});
+    salvar(); logAtividade("requisição",registro.titulo+" atualizada — "+plItens(itens.length));
+    toast("Requisição atualizada em Recebidas.","bg-emerald-600"); return; }
+  const id=uid(); registro.id=id; DB.requisicoes.unshift(registro); DB.ultimaReqBarId[reqBarTipo]=id;
+  salvar();   // mantém o preenchido na tela; "🧹 Nova" limpa
+  logAtividade("requisição",registro.titulo+" salva — "+plItens(itens.length)+": "+resumoNomes(itens.map(i=>i.nome)));toast("Requisição salva! Veja em Recebidas ou use Enviar.","bg-emerald-600");
+}
+function novaReqBar(){
+  perguntarSimNao("Começar uma nova requisição do Bar?","Isso limpa a tela. A requisição já salva continua em Recebidas.",function(){
+    DB.rascunhoReqBar={}; if(DB.ultimaReqBarId) DB.ultimaReqBarId[reqBarTipo]=null; salvar(); renderReqBar(); toast("Pronto para uma nova requisição.","bg-slate-700");
+  });
 }
 function imprimirReqBar(){
-  const cats=catsReqBar(); const vals=coletarReqBar();
-  if(!vals.length){toast("Preencha antes de imprimir.","bg-amber-600");return;}
-  const byNome={}; vals.forEach(v=>byNome[v.nome.toLowerCase()]=v);
-  let corpo=`<div class="cab"><b>Data:</b> ${document.getElementById("rbData").value||"—"} · <b>Resp.:</b> ${document.getElementById("rbResp").value||"—"}</div>`;
+  // lista inteira (como a tela), em branco onde não há valor; itens pedidos em vermelho
+  const cats=catsReqBar(); if(!cats.length){toast("Nenhum item para imprimir.","bg-amber-600");return;}
+  const rb=DB.rascunhoReqBar||{};
+  const vazio=!Object.values(rb).some(v=>numv(v.dia)||numv(v.noite)||(v.obs&&v.obs.trim()));
+  let corpo=vazio?`<div class="cab"><b>Data:</b> ____/____/____ &nbsp; <b>Resp.:</b> __________</div>`:`<div class="cab"><b>Data:</b> ${document.getElementById("rbData").value||"—"} · <b>Resp.:</b> ${document.getElementById("rbResp").value||"—"}</div>`;
   cats.forEach(sec=>{
-    const linhas=sec.itens.filter(n=>byNome[n.toLowerCase()]).map(n=>{const v=byNome[n.toLowerCase()];
-      return `<tr><td>${n}</td><td class="n">${fmt(v.dia)}</td><td class="n">${fmt(v.noite)}</td><td>${v.obs||""}</td></tr>`;});
-    if(linhas.length) corpo+=`<h2 class="cat">${sec.secao}</h2><table><thead><tr><th>Item</th><th class="n">Dia</th><th class="n">Noite</th><th>Obs</th></tr></thead><tbody>${linhas.join("")}</tbody></table>`;
+    corpo+=`<h2 class="cat">${sec.secao}</h2><table><thead><tr><th>Item</th><th class="n">Dia</th><th class="n">Noite</th><th>Obs</th></tr></thead><tbody>`;
+    sec.itens.forEach(n=>{const v=rb[n]||{}; const ped=(numv(v.dia)||numv(v.noite));
+      corpo+=`<tr><td${ped?' style="color:#c00;font-weight:600"':''}>${n}</td><td class="n b">${v.dia?fmt(numv(v.dia)):'&nbsp;'}</td><td class="n b">${v.noite?fmt(numv(v.noite)):'&nbsp;'}</td><td class="b">${v.obs||'&nbsp;'}</td></tr>`;});
+    corpo+=`</tbody></table>`;
   });
-  corpo+=`<div class="ass"><div>Responsável</div><div>Conferente (Estoque)</div></div>`;
-  abrirImpressao(reqBarTipo==="VINHOS"?"Requisição Vinhos":"Requisição Bebidas",corpo);
+  corpo+=`<div class="ass"><div>Responsável</div><div>Conferente (${locEstq()})</div></div>`;
+  const vals=coletarReqBar();
+  const dados=vazio?null:{tipo:"supri-requisicao",reqtipo:(reqBarTipo==="VINHOS"?"vinhos":"bebidas"),titulo:(reqBarTipo==="VINHOS"?"Requisição Vinhos":"Requisição Bebidas"),rotulos:{s1:"Dia",s2:"Noite"},data:document.getElementById("rbData").value,respM:document.getElementById("rbResp").value,respT:"",itens:vals.map(v=>({produto:v.nome,m:v.dia,t:v.noite,obs:v.obs,ue:v.ue}))};
+  abrirImpressao(reqBarTipo==="VINHOS"?"Requisição Vinhos":"Requisição Bebidas",corpo,{vazio,dados});
 }
 
 /* ---------- IMPORTAR (NF-e XML / CSV) ---------- */
@@ -2283,27 +2375,85 @@ function confirmarImportNFe(){
   });
   if(!n){toast("Nenhum item lançado.","bg-amber-600");return;}
   registrarNFImportada(d,chaveDaNF(d),n);   // marca a NF como já importada (anti-duplicidade)
-  const meta={origem:d.origem,nNF:d.nNF,forn:d.forn,ts:tsEntrada};
+  const meta={origem:d.origem,nNF:d.nNF,forn:d.forn,ts:tsEntrada,cnpj:d.cnpj};
   salvar(); logAtividade("importação",(d.origem||"NF-e")+" importada "+(d.nNF?("#"+d.nNF):"")+" ("+n+" itens)"); impNFeDados=null;
   renderResumoImport(resumo,meta);   // mostra o que entrou + total final para conferência
   toast(`Entrada de ${n} itens lançada no G4`+(ign?` (${ign} ignorados)`:"")+".","bg-emerald-600");
 }
+let compUnlocked=false;
 function renderResumoImport(resumo,meta){
   window._ultimoResumoImport={resumo,meta};
-  const linhas=resumo.map((r,i)=>`<tr class="border-b border-slate-50">
-    <td class="py-1 px-2 text-xs">${r.nome}</td>
-    <td class="text-center text-emerald-700 font-semibold text-xs">+${fmtBR(r.entrou)} ${r.unidade}${(r.fator>1)?`<br><span class="text-[9px] text-slate-400 font-normal">${fmtBR(r.qtdNF)} ${r.unEntrada} ×${fmtBR(r.fator)}</span>`:''}</td>
-    <td class="text-center text-slate-400 text-xs">${fmtBR(r.antes)}</td>
-    <td class="text-center whitespace-nowrap"><input data-restot="${i}" value="${fmtBR(r.total)}" type="text" inputmode="decimal" onchange="ajustarTotalImport(${i})" title="Total final em estoque (editável — corrija se faltou/sobrou item na conferência)" class="w-16 border border-slate-300 rounded px-1 py-1 text-center text-xs font-bold text-slate-800" /> <span class="text-[10px] text-slate-400">${r.unidade}</span></td></tr>`).join("");
+  const linhas=resumo.map((r,i)=>{
+    if(r.cancelado){
+      return `<tr class="border-b border-slate-50 opacity-70"><td class="py-1 px-2 text-xs line-through text-slate-400">${r.nome}</td>
+        <td class="text-center text-xs text-slate-300">—</td>
+        <td colspan="3" class="text-center text-xs text-rose-500">✖ cancelado · ${r.motivo||''}</td></tr>`;
+    }
+    return `<tr class="border-b border-slate-50">
+      <td class="py-1 px-2 text-xs">${r.nome}</td>
+      <td class="text-center text-emerald-700 font-semibold text-xs">+${fmtBR(r.entrou)} ${r.unidade}${(r.fator>1)?`<br><span class="text-[9px] text-slate-400 font-normal">${fmtBR(r.qtdNF)} ${r.unEntrada} ×${fmtBR(r.fator)}</span>`:''}</td>
+      <td class="text-center text-slate-400 text-xs">${fmtBR(r.antes)}</td>
+      <td class="text-center whitespace-nowrap"><input data-restot="${i}" value="${fmtBR(r.total)}" type="text" inputmode="decimal" onchange="ajustarTotalImport(${i})" title="Total final em estoque (editável)" class="w-16 border border-slate-300 rounded px-1 py-1 text-center text-xs font-bold text-slate-800" /> <span class="text-[10px] text-slate-400">${r.unidade}</span></td>
+      <td class="text-center"><button onclick="editarItemComprovante(${i})" title="Trocar produto ou cancelar (senha master)" class="text-slate-400 hover:text-indigo-600">✏️</button></td></tr>
+      <tr id="compEdit-${i}" class="hidden"><td colspan="5" class="px-2 bg-slate-50"></td></tr>`;
+  }).join("");
   document.getElementById("impPreview").innerHTML=`<div class="bg-white p-3 rounded-xl shadow-sm">
     <div class="flex items-center justify-between mb-2">
-      <div class="text-sm font-bold text-emerald-700">✅ Entrada lançada — ${resumo.length} ${resumo.length===1?'item':'itens'}</div>
+      <div class="text-sm font-bold text-emerald-700">✅ Entrada lançada — ${resumo.filter(r=>!r.cancelado).length} ${resumo.filter(r=>!r.cancelado).length===1?'item':'itens'}</div>
       <div class="flex gap-2"><button onclick="imprimirResumoImport()" class="bg-slate-700 text-white px-3 py-1.5 rounded-lg text-xs">🖨️ Comprovante</button>
       <button onclick="renderImportar()" class="bg-indigo-600 text-white px-3 py-1.5 rounded-lg text-xs">OK</button></div>
     </div>
-    <div class="text-[11px] text-slate-400 mb-2">${meta.origem||'NF'} ${meta.nNF?('#'+meta.nNF):''} ${meta.forn?('· '+meta.forn):''} · entrada em ${new Date(meta.ts).toLocaleDateString("pt-BR")}. Confira os totais — o <b>Total final</b> é editável: se faltou um item (fornecedor vai repor depois) ou sobrou, corrija o total aqui e o estoque G4 fica 100%.</div>
-    <div class="overflow-auto"><table class="w-full text-sm"><thead class="text-left text-slate-400 text-xs border-b"><tr><th class="py-1 px-2">Item</th><th class="text-center">Entrou</th><th class="text-center">Antes</th><th class="text-center">Total final ✏️</th></tr></thead><tbody>${linhas}</tbody></table></div>
+    <div class="text-[11px] text-slate-400 mb-2">${meta.origem||'NF'} ${meta.nNF?('#'+meta.nNF):''} ${meta.forn?('· '+meta.forn):''} · entrada em ${new Date(meta.ts).toLocaleDateString("pt-BR")}. <b>Total final</b> é editável. No <b>✏️</b> (senha master) dá pra <b>trocar o produto</b> ou <b>cancelar o item</b> com justificativa.</div>
+    <div class="overflow-auto"><table class="w-full text-sm"><thead class="text-left text-slate-400 text-xs border-b"><tr><th class="py-1 px-2">Item</th><th class="text-center">Entrou</th><th class="text-center">Antes</th><th class="text-center">Total final</th><th class="text-center">✏️</th></tr></thead><tbody>${linhas}</tbody></table></div>
   </div>`;
+}
+function rerenderComprovante(){ const R=window._ultimoResumoImport; if(R) renderResumoImport(R.resumo,R.meta); }
+function editarItemComprovante(i){
+  if(!compUnlocked){ if(!pedirSenha())return; compUnlocked=true; }
+  const R=window._ultimoResumoImport; const item=R&&R.resumo[i]; if(!item||item.cancelado)return;
+  const row=document.getElementById("compEdit-"+i); if(!row)return;
+  if(!row.classList.contains("hidden")){ row.classList.add("hidden"); return; }   // alterna
+  document.querySelectorAll('tr[id^="compEdit-"]').forEach(tr=>tr.classList.add("hidden"));
+  row.classList.remove("hidden");
+  row.querySelector("td").innerHTML=`<div class="py-2 space-y-2">
+    <div class="text-[11px] text-slate-500">Corrigir <b>${item.nome}</b>:</div>
+    <div class="flex items-center gap-1"><select id="compProd-${i}" class="flex-1 border border-slate-200 rounded px-1 py-1 text-xs">${opcoesParam("p"+item.id)}</select>
+      <button onclick="trocarProdutoComprovante(${i})" class="bg-indigo-600 text-white px-2 py-1 rounded text-xs shrink-0">Trocar produto</button></div>
+    <div class="flex items-center gap-1"><select id="compMotivo-${i}" class="border border-slate-200 rounded px-1 py-1 text-xs"><option value="">— motivo —</option><option>Bonificação</option><option>Erro de lançamento</option><option>Item devolvido</option><option>Avariado</option><option>Outro</option></select>
+      <input id="compMotivoTxt-${i}" placeholder="detalhe (opcional)" class="flex-1 border border-slate-200 rounded px-1 py-1 text-xs" />
+      <button onclick="cancelarItemComprovante(${i})" class="bg-rose-600 text-white px-2 py-1 rounded text-xs shrink-0">Cancelar item</button></div>
+  </div>`;
+}
+function trocarProdutoComprovante(i){
+  const R=window._ultimoResumoImport; const item=R&&R.resumo[i]; if(!item||item.cancelado)return;
+  const v=(document.getElementById("compProd-"+i)||{}).value||"";
+  let novo=null;
+  if(v&&v[0]==="p") novo=DB.produtos.find(x=>"p"+x.id===v);
+  else if(v==="__EXTRA__") novo=garantirProduto(item.nome,CAT_EXTRA_NF,item.unidade||"UN");
+  if(!novo){ toast("Escolha um produto do cadastro.","bg-amber-600"); return; }
+  if(novo.id===item.id){ toast("É o mesmo produto.","bg-slate-500"); return; }
+  const contrib=+(item.total-item.antes).toFixed(3);         // o que esta entrada contribuiu
+  const old=DB.produtos.find(x=>x.id===item.id);
+  if(old){ const a=+old.estoque||0; old.estoque=+(a-contrib).toFixed(3); logMov(old.id,"ajuste",-contrib,old.estoque,"estorno (correção de produto na importação)"+(R.meta&&R.meta.nNF?(" #"+R.meta.nNF):"")); }
+  const na=+novo.estoque||0; novo.estoque=+(na+contrib).toFixed(3);
+  logMov(novo.id,"entrada",contrib,novo.estoque,"correção de produto na importação"+(R.meta&&R.meta.nNF?(" #"+R.meta.nNF):""));
+  if(R.meta&&R.meta.cnpj&&item.codigo) aprenderDePara(R.meta.cnpj,item.codigo,item.nome,novo.id,item.unEntrada);   // memoriza correção
+  item.id=novo.id; item.nome=novo.nome; item.antes=na; item.total=novo.estoque; item.entrou=contrib; item.unidade=novo.unidade||"UN"; item.fator=undefined; item.qtdNF=undefined; item.unEntrada=undefined;
+  salvar(); logAtividade("estoque","Correção de produto na importação → "+novo.nome+" ("+fmtBR(contrib)+")");
+  rerenderComprovante(); toast("Produto corrigido para "+novo.nome+".","bg-emerald-600");
+}
+function cancelarItemComprovante(i){
+  const R=window._ultimoResumoImport; const item=R&&R.resumo[i]; if(!item||item.cancelado)return;
+  const sel=(document.getElementById("compMotivo-"+i)||{}).value||"";
+  if(!sel){ toast("Escolha o motivo do cancelamento.","bg-amber-600"); return; }
+  const txt=(document.getElementById("compMotivoTxt-"+i)||{}).value||"";
+  const motivo=sel+(txt?(" — "+txt):"");
+  const contrib=+(item.total-item.antes).toFixed(3);
+  const p=DB.produtos.find(x=>x.id===item.id);
+  if(p){ const a=+p.estoque||0; p.estoque=+(a-contrib).toFixed(3); logMov(p.id,"ajuste",-contrib,p.estoque,"cancelamento na importação — "+motivo+(R.meta&&R.meta.nNF?(" #"+R.meta.nNF):"")); }
+  item.cancelado=true; item.motivo=motivo;
+  salvar(); logAtividade("estoque","Item cancelado na importação: "+item.nome+" ("+motivo+")");
+  rerenderComprovante(); toast("Item cancelado: "+item.nome+".","bg-slate-700");
 }
 function ajustarTotalImport(i){
   const R=window._ultimoResumoImport; if(!R)return;
@@ -2414,6 +2564,50 @@ function analisarTextoImport(){
   renderImpPreview();
   toast(itens.length+" itens reconhecidos. Revise a prévia abaixo.","bg-emerald-600");
 }
+// ===== Importar PDF gerado pelo Supri (código de dados embutido no próprio PDF) =====
+function supriCodifica(obj){ try{ return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))); }catch(e){ return ""; } }
+function supriDecodifica(b64){ try{ return JSON.parse(decodeURIComponent(escape(atob(b64)))); }catch(e){ return null; } }
+function blocoCodigoSupri(dados){   // bloco quase invisível embutido no PDF, pra reimportação exata
+  if(!dados) return "";
+  const b64=supriCodifica(dados); if(!b64) return "";
+  return `<div style="margin-top:12px;font-size:5px;line-height:1.1;color:#d8d8d8;word-break:break-all">código de importação Supri · SUPRI::${b64}::END</div>`;
+}
+function extrairCodigoSupri(txt){
+  const m=(txt||"").replace(/\s+/g,"").match(/SUPRI::([A-Za-z0-9+/=]+?)::END/);
+  return m?supriDecodifica(m[1]):null;
+}
+function aplicarPayloadSupri(d){
+  if(!d||!d.tipo) return false;
+  if(d.tipo==="supri-requisicao"){ try{ aplicarReqPayload(d); }catch(e){ toast("Código de requisição inválido.","bg-rose-600"); } return true; }
+  if(d.tipo==="supri-contagem"){ aplicarContagemPayload(d); return true; }
+  if(d.tipo==="supri-contagem-vinhos"){ aplicarContVinhosPayload(d); return true; }
+  return false;
+}
+function aplicarContagemPayload(d){
+  const func=d.func||"SECOS";
+  DB.rascunhoCont=DB.rascunhoCont||{}; DB.rascunhoCont[func]=DB.rascunhoCont[func]||{};
+  let n=0;
+  (d.itens||[]).forEach(it=>{ const nm=it.produto||""; if(!nm)return;
+    DB.rascunhoCont[func][nm]={cont:(it.cont!=null?String(it.cont):""),ped:(it.ped!=null?String(it.ped):""),ue:it.ue}; n++; });
+  contagemFunc=func; if(d.data&&document.getElementById("contData"))document.getElementById("contData").value=d.data;
+  if(d.resp&&document.getElementById("contResp"))document.getElementById("contResp").value=d.resp;
+  salvar();
+  const f=FUNCOES.find(x=>x.cont===func); mostrarAba("contagem");
+  if(f&&document.getElementById("hdrSub"))document.getElementById("hdrSub").textContent=rotuloFunc(f);
+  renderContagem();
+  logAtividade("importação","Contagem importada de PDF ("+n+" itens)");
+  toast("Contagem importada do PDF ("+n+" itens). Confira e lance/salve.","bg-emerald-600");
+}
+function aplicarContVinhosPayload(d){
+  DB.rascunhoVinhos=DB.rascunhoVinhos||{cel:{}}; DB.rascunhoVinhos.cel=DB.rascunhoVinhos.cel||{};
+  let n=0;
+  Object.entries(d.cel||{}).forEach(([nome,v])=>{ const a=DB.rascunhoVinhos.cel[nome]||{g3:"",g4:""};
+    DB.rascunhoVinhos.cel[nome]={g3:(v.g3!==""&&v.g3!=null)?v.g3:a.g3,g4:(v.g4!==""&&v.g4!=null)?v.g4:a.g4}; n++; });
+  if(d.data&&document.getElementById("cvData"))document.getElementById("cvData").value=d.data;
+  salvar(); mostrarAba("contvinhos"); renderContVinhos();
+  logAtividade("importação","Contagem de vinhos importada de PDF ("+n+" itens)");
+  toast("Contagem de vinhos importada do PDF ("+n+" itens).","bg-emerald-600");
+}
 async function importarPDF(ev){
   const f=ev.target.files[0]; if(!f){return;}
   ev.target.value="";
@@ -2437,7 +2631,10 @@ async function importarPDF(ev){
       });
     }
     const txt=linhas.join("\n");
-    // tenta ler como DANFE de NF-e (tabela de produtos)
+    // 1º: se o PDF foi gerado pelo Supri, tem um código embutido → aplica exatamente (requisição/contagem)
+    const cod=extrairCodigoSupri(txt);
+    if(cod && aplicarPayloadSupri(cod)){ return; }
+    // senão, tenta ler como DANFE de NF-e (tabela de produtos)
     const prods=parseDANFE(linhas);
     if(prods.length){
       const md=txt.match(/EMISS[ÃA]O[:\s]+(\d{2}\/\d{2}\/\d{4})/i)||txt.match(/DATA DA EMISS[ÃA]O[\s\S]{0,60}?(\d{2}\/\d{2}\/\d{4})/i);
@@ -2476,13 +2673,15 @@ function parseDANFE(linhas){
 }
 
 /* ---------- IMPRESSÃO ---------- */
-function abrirImpressao(titulo,corpo){ logAtividade("impressão","Impressão: "+titulo);
+function abrirImpressao(titulo,corpo,opts){ logAtividade("impressão","Impressão: "+titulo);
   const w=window.open("","_blank");if(!w){toast("Permita pop-ups para imprimir.","bg-amber-600");return;}
   const q=new Date().toLocaleString("pt-BR");
-  const tituloArq=titulo+"_"+dataArquivo();   // nome do PDF/arquivo com a data: ex. Contagem SECOS_26nov2026
+  const sub=(opts&&opts.vazio)?titulo:(titulo+" · "+q);   // folha em branco (emergência): sem carimbo de data/hora
+  const tituloArq=(opts&&opts.vazio)?titulo:(titulo+"_"+dataArquivo());   // folha vazia: nome do arquivo sem data
   w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>${tituloArq}</title><style>
     html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    *{font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:22px;color:#111}
+    @page{margin:0}   /* remove o cabeçalho/rodapé automático do navegador (data/hora e nome do arquivo) */
+    *{font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:16mm 14mm;color:#111}
     td.ped{color:#e11d48;font-weight:bold}
     h1{font-size:18px;margin:0}.sub{color:#555;font-size:12px;margin:2px 0 10px}
     .cab{font-size:12px;margin:8px 0 4px}.cab b{display:inline-block;min-width:95px}
@@ -2492,10 +2691,23 @@ function abrirImpressao(titulo,corpo){ logAtividade("impressão","Impressão: "+
     h2.cat{font-size:12px;background:#333;color:#fff;padding:4px 8px;margin:14px 0 0}
     .ass{margin-top:46px;display:flex;gap:40px}.ass div{flex:1;border-top:1px solid #333;padding-top:4px;font-size:11px;text-align:center}
     .noprint{margin-bottom:12px}.btnp{padding:8px 16px;font-size:14px;cursor:pointer}@media print{.noprint{display:none}}
+    tr{break-inside:avoid}
+    /* modo compacto: espreme tudo em colunas lado a lado (menos folhas) */
+    body.compacto{margin:10px;font-size:8px}
+    body.compacto h1{font-size:13px}
+    body.compacto .sub,body.compacto .cab{font-size:9px;margin:2px 0}
+    body.compacto #corpo{column-count:3;column-gap:10px}
+    body.compacto table{font-size:8px;margin-top:2px;break-inside:auto}
+    body.compacto th,body.compacto td{padding:1px 3px}
+    body.compacto td.n,body.compacto th.n{width:auto}
+    body.compacto h2.cat{font-size:9px;padding:2px 5px;margin:6px 0 0;break-after:avoid}
+    body.compacto .ass{margin-top:16px;break-inside:avoid}
     </style></head><body><div class="noprint"><button class="btnp" onclick="window.print()">🖨️ Imprimir</button>
+    &nbsp;<button class="btnp" id="btnCompacto" onclick="document.body.classList.toggle('compacto');this.textContent=document.body.classList.contains('compacto')?'📄 Detalhar (várias folhas)':'🗜️ Compactar (menos folhas)'">🗜️ Compactar (menos folhas)</button>
     &nbsp;<button class="btnp" onclick="window.close()">Fechar</button></div>
-    <h1>${empresaAtivaNome()||DB.nomeEmpresa||"Supri"}</h1><div class="sub">${titulo} · ${q}</div>${corpo}
-    <div style="margin-top:34px;font-size:10px;color:#888;text-align:center">Desenvolvido por Raphael Silveira</div></body></html>`);
+    <h1>${empresaAtivaNome()||DB.nomeEmpresa||"Supri"}</h1><div class="sub">${sub}</div><div id="corpo">${corpo}</div>
+    ${blocoCodigoSupri(opts&&opts.dados)}
+    <div style="margin-top:20px;font-size:10px;color:#888;text-align:center">Desenvolvido por Raphael Silveira</div></body></html>`);
   w.document.close();w.focus();setTimeout(()=>{try{w.print()}catch(e){}},400);
 }
 function cabReq(data,m,t){return `<div class="cab"><b>Data:</b> ${data||"____/____/____"}</div>
@@ -2507,22 +2719,41 @@ function corpoPorCat(itens,getLinha,cabecalho){
   return c;
 }
 function imprimirReq(){
-  const itens=coletarReq();if(!itens.length){toast("Preencha itens antes de imprimir.","bg-amber-600");return;}
-  const corpo=cabReq(document.getElementById("data").value,document.getElementById("respManha").value,document.getElementById("respTarde").value)+
-    corpoPorCat(itens,({it,p})=>`<tr><td>${p?p.nome:"?"}</td><td class="n">${fmt(it.est)}</td><td class="n">${fmt(it.m)}</td><td class="n">${fmt(it.t)}</td></tr>`,
-      `<thead><tr><th>Item</th><th class="n">Est.</th><th class="n">M</th><th class="n">T</th></tr></thead>`)+assin();
-  abrirImpressao("Requisição",corpo);
+  // imprime a LISTA INTEIRA (como a tela), em branco onde não há valor — folha pronta pra preencher à mão.
+  // Itens já pedidos (com M/T) saem em vermelho.
+  const secs=secoesReqOrdenadas("");
+  if(!secs.length){toast("Nenhum item cadastrado para a requisição.","bg-amber-600");return;}
+  const rr=DB.rascunhoReq||{};
+  const vazio=!Object.values(rr).some(v=>numv(v.est)||numv(v.m)||numv(v.t));   // folha de emergência: nada preenchido
+  let corpo=vazio?cabReq("","",""):cabReq(document.getElementById("data").value,document.getElementById("respManha").value,document.getElementById("respTarde").value);
+  secs.forEach(sec=>{
+    corpo+=`<h2 class="cat">${sec.catnome}</h2><table><thead><tr><th>Item</th><th class="n">Est.</th><th class="n">M</th><th class="n">T</th></tr></thead><tbody>`;
+    sec.prods.forEach(p=>{const v=rr[p.id]||{}; const ped=(numv(v.m)||numv(v.t));
+      corpo+=`<tr><td${ped?' style="color:#c00;font-weight:600"':''}>${p.nome}</td><td class="n b">${v.est?fmt(numv(v.est)):'&nbsp;'}</td><td class="n b">${v.m?fmt(numv(v.m)):'&nbsp;'}</td><td class="n b">${v.t?fmt(numv(v.t)):'&nbsp;'}</td></tr>`;});
+    corpo+=`</tbody></table>`;
+  });
+  corpo+=assin();
+  const itensPay=[]; secs.forEach(sec=>sec.prods.forEach(p=>{const v=rr[p.id]; if(v&&(numv(v.est)||numv(v.m)||numv(v.t))) itensPay.push({produto:p.nome,categoria:sec.catnome,est:v.est,m:v.m,t:v.t});}));
+  const dados=vazio?null:{tipo:"supri-requisicao",reqtipo:"cozinha",titulo:"Requisição Cozinha",rotulos:{s1:"M",s2:"T"},data:document.getElementById("data").value,respM:document.getElementById("respManha").value,respT:document.getElementById("respTarde").value,itens:itensPay};
+  abrirImpressao("Requisição",corpo,{vazio,dados});
 }
 function imprimirReqPainel(id){
   const req=DB.requisicoes.find(r=>r.id===id);if(!req)return;
   const done=req.status==="consolidada";
   const rot=req.rotulos||{s1:"M",s2:"T"};
+  // espelha EXATAMENTE as colunas da tela de Recebidas (Item · Est. · M · T · M+T · Estoque · Obs), com Est./Obs condicionais
+  const temEst=req.itens.some(it=>it.est!==undefined && it.est!=="");
+  const temObs=req.itens.some(it=>it.obs);
   const hora=req.ts?" "+new Date(req.ts).toLocaleTimeString("pt-BR").slice(0,5):"";
+  const head=`<thead><tr><th>Item</th>${temEst?'<th class="n">Est.</th>':''}<th class="n">${rot.s1}</th><th class="n">${rot.s2}</th><th class="n">${rot.s1}+${rot.s2}</th><th class="n">Estoque</th>${temObs?'<th>Obs</th>':''}</tr></thead>`;
   const corpo=`<div class="cab"><b>${req.titulo||"Requisição Cozinha"}:</b> #${req.id} (${done?"consolidada":"pendente"})${hora?" · "+hora:""}</div>`+
     cabReq(req.data,req.respM,req.respT)+
-    corpoPorCat(req.itens,({it,p})=>{const c=(it.m||0)+(it.t||0);return `<tr><td>${p?p.nome:"(removido)"}</td><td class="n">${fmt(it.m)}</td><td class="n">${fmt(it.t)}</td><td class="n"><b>${fmt(c)}</b></td><td class="n">${p?fmt(p.estoque)+"→"+fmt(p.estoque-(done?0:c)):"—"}</td><td>${it.obs||""}</td></tr>`;},
-      `<thead><tr><th>Item</th><th class="n">${rot.s1}</th><th class="n">${rot.s2}</th><th class="n">${rot.s1}+${rot.s2}</th><th class="n">Estoque</th><th>Obs</th></tr></thead>`)+assin();
-  abrirImpressao("Guia de Separação / Baixa",corpo);
+    corpoPorCat(req.itens,({it,p})=>{const c=(it.m||0)+(it.t||0);const fator=(p&&p.fator)||1;const cb=(it.ue==="un"&&fator>1)?+(c/fator).toFixed(4):c;
+      return `<tr><td style="color:#c00;font-weight:600">${p?p.nome:"(removido)"}</td>${temEst?`<td class="n">${fmt(it.est)}</td>`:''}<td class="n">${fmt(it.m)}</td><td class="n">${fmt(it.t)}</td><td class="n"><b>${fmt(c)}</b></td><td class="n">${p?fmt(p.estoque)+"→"+fmt(p.estoque-(done?0:cb)):"—"}</td>${temObs?`<td>${it.obs||""}</td>`:''}</tr>`;},
+      head)+assin();
+  const dados={tipo:"supri-requisicao",reqtipo:req.tipo||"cozinha",titulo:req.titulo||"Requisição Cozinha",rotulos:rot,data:req.data,respM:req.respM,respT:req.respT,ts:req.ts,
+    itens:req.itens.map(it=>{const p=DB.produtos.find(x=>x.id===it.pid)||{};return{produto:p.nome||"?",categoria:catNome(p.catId),est:it.est,m:it.m,t:it.t,obs:it.obs,ue:it.ue};})};
+  abrirImpressao("Guia de Separação / Baixa",corpo,{dados});
 }
 function imprimirEstoque(){
   if(!DB.produtos.length){toast("Sem produtos.","bg-amber-600");return;}
